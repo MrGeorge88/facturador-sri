@@ -13,7 +13,7 @@ const env = Object.fromEntries(
 const URL = env.NEXT_PUBLIC_SUPABASE_URL;
 const opciones = { auth: { persistSession: false, autoRefreshToken: false } };
 const servicio = createClient(URL, env.SUPABASE_SERVICE_ROLE_KEY, opciones);
-const CLAVE = 'mostrador1234';
+const CLAVE = 'facturador1234';
 
 const ok = ({ data, error }, que) => {
   if (error) throw new Error(`${que}: ${error.message}`);
@@ -22,9 +22,9 @@ const ok = ({ data, error }, que) => {
 
 // ---------------------------------------------------------------- usuarios
 const usuarios = [
-  { email: 'propietario@mostrador.test', nombre: 'Propietario de prueba', rol: 'propietario' },
-  { email: 'cajero@mostrador.test', nombre: 'Cajero de prueba', rol: 'cajero' },
-  { email: 'contadora@mostrador.test', nombre: 'Contadora de prueba', rol: 'contadora' },
+  { email: 'propietario@facturador.test', nombre: 'Propietario de prueba', rol: 'propietario' },
+  { email: 'cajero@facturador.test', nombre: 'Cajero de prueba', rol: 'cajero' },
+  { email: 'contadora@facturador.test', nombre: 'Contadora de prueba', rol: 'contadora' },
 ];
 const existentes = ok(await servicio.auth.admin.listUsers({ perPage: 1000 }), 'listar usuarios').users;
 for (const u of usuarios) {

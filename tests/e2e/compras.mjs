@@ -13,7 +13,7 @@ const API = env.NEXT_PUBLIC_SUPABASE_URL, ANON = env.NEXT_PUBLIC_SUPABASE_ANON_K
 
 // ------------------------------------------------------------ API
 async function token(rol) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email: `${rol}@mostrador.test`, password: 'mostrador1234' }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email: `${rol}@facturador.test`, password: 'facturador1234' }) });
   return (await r.json()).access_token;
 }
 const H = (t) => ({ apikey: ANON, authorization: `Bearer ${t}`, 'content-type': 'application/json' });
@@ -58,7 +58,7 @@ async function sesion(rol, ancho = 1366, alto = 768) {
   pag.on('pageerror', (e) => errores.push(`[${rol}] ${e.message}`));
   pag.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource/.test(t)) errores.push(`[${rol}] ${t}`); });
   await pag.goto(`${base}/compras`); await pag.waitForURL(/login/);
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`); await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`); await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.locator('aside nav a').first().waitFor({ timeout: 20000 });
   await pag.waitForFunction(() => document.body.innerText.includes('Catálogo al día'), null, { timeout: 60000 });
@@ -92,7 +92,7 @@ console.log(`Proveedor ${NOMBRE_PROV} (RUC ${RUC}); factura ${f1.numero}`);
 // ================================================================ 1. Subir XML y revisar
 let { ctx: c1, pag } = await sesion('propietario');
 await pag.goto(`${base}/compras/nueva`);
-await pag.waitForFunction((cs) => cs.every((c) => window.__mostrador?.buscarProductos(c)?.length), [cod.A, cod.B, cod.C], { timeout: 30000 });
+await pag.waitForFunction((cs) => cs.every((c) => window.__facturador?.buscarProductos(c)?.length), [cod.A, cod.B, cod.C], { timeout: 30000 });
 await subir(pag, f1.xml, 'factura-e2e.xml');
 await pag.getByTestId('revision-compra').waitFor();
 assert.equal(await pag.locator('[data-testid="linea-revision"]').count(), 4);
@@ -163,7 +163,7 @@ const precioDespues = Number((await prod(T, cod.B)).precio);
 assert.ok(precioDespues > precioAntes, `el precio subió (${precioAntes} → ${precioDespues})`);
 ok(`"Actualizar precio": ${precioAntes} → ${precioDespues} (sin IVA)`);
 // El catálogo local se actualizó (sincronizar)
-await pag.waitForFunction(([c, v]) => Number(window.__mostrador.buscarProductos(c)[0]?.precio) === v, [cod.B, precioDespues], { timeout: 15000 });
+await pag.waitForFunction(([c, v]) => Number(window.__facturador.buscarProductos(c)[0]?.precio) === v, [cod.B, precioDespues], { timeout: 15000 });
 ok('catálogo local sincronizado con el precio nuevo');
 // Compras: la lista muestra la factura
 await pag.goto(`${base}/compras`);
@@ -186,7 +186,7 @@ await pag.setViewportSize({ width: 1366, height: 768 });
 // ================================================================ 2. Segunda factura: emparejado automático y duplicado
 await pag.goto(`${base}/compras/nueva`);
 const f2 = facturaXml({ sec: sec1 + 1, lineas: [{ cod: `NUEVO${u}`, d: 'KIT ESPECIAL', cant: 1, pu: 8 }, { cod: `S${u}B`, d: 'BUJIA ESPECIAL', cant: 1, pu: 6 }] });
-await pag.waitForFunction((c) => window.__mostrador?.buscarProductos(c)?.length, `T${u}-N`, { timeout: 30000 });
+await pag.waitForFunction((c) => window.__facturador?.buscarProductos(c)?.length, `T${u}-N`, { timeout: 30000 });
 await subir(pag, f2.xml);
 await pag.getByTestId('revision-compra').waitFor();
 for (const c of [`NUEVO${u}`, `S${u}B`]) {
@@ -196,7 +196,7 @@ assert.match(await linea(pag, `NUEVO${u}`).innerText(), /compras anteriores/);
 ok('segunda factura del proveedor: líneas emparejadas por equivalencia guardada');
 // Duplicado: la misma factura 1 otra vez
 await pag.goto(`${base}/compras/nueva`);
-await pag.waitForFunction((cs) => cs.every((c) => window.__mostrador?.buscarProductos(c)?.length), [cod.A, cod.B, cod.C, `T${u}-N`], { timeout: 30000 });
+await pag.waitForFunction((cs) => cs.every((c) => window.__facturador?.buscarProductos(c)?.length), [cod.A, cod.B, cod.C, `T${u}-N`], { timeout: 30000 });
 await subir(pag, f1.xml);
 await pag.getByTestId('revision-compra').waitFor();
 await pag.getByTestId('aviso-duplicada').waitFor();

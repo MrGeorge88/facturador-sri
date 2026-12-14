@@ -1,4 +1,4 @@
-# CLAUDE.md — Mostrador
+# CLAUDE.md — Facturador SRI
 
 Punto de venta, inventario, compras y facturación electrónica del SRI para pequeños negocios en
 Ecuador. Next.js 14 + Supabase. Código abierto (AGPL-3.0), creado por mentoria.build.
@@ -48,7 +48,7 @@ Registro en `tests/e2e/capturas/e2e.log`. Con `E2E_SIN_REINICIO=1` usa la base y
 estén corriendo. Tarda ~4 min.
 Migraciones nuevas: archivo `supabase/migrations/NNNN_*.sql` nuevo (no edite los ya numerados) y
 `node scripts/armar-instalar.mjs`.
-Usuarios locales: `propietario@mostrador.test`, `cajero@mostrador.test`, `contadora@mostrador.test` · clave `mostrador1234`.
+Usuarios locales: `propietario@facturador.test`, `cajero@facturador.test`, `contadora@facturador.test` · clave `facturador1234`.
 
 ## Estado (14/12/2026)
 - Factura en el ambiente de Producción del SRI desde el 27/11/2026 en un negocio real de Quito.

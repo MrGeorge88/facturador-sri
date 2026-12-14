@@ -19,11 +19,11 @@ mkdirSync(CAPT, { recursive: true });
 const env = Object.fromEntries(readFileSync(RAIZ + 'dev/claves.env', 'utf8').split('\n').filter((l) => /^[A-Z_]+=/.test(l)).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1).trim()]));
 const servicio = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const sufijo = Date.now().toString(36);
-const emailPrueba = `ui-${sufijo}@mostrador.test`;
+const emailPrueba = `ui-${sufijo}@facturador.test`;
 const ok = (m) => console.log('  ok', m);
 const informe = {};
 
-async function token(email, clave = 'mostrador1234') {
+async function token(email, clave = 'facturador1234') {
   const r = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: clave }) });
   return (await r.json()).access_token;
 }
@@ -55,7 +55,7 @@ async function sesion(email, ancho = 1366, alto = 768, vigilar = true) {
   }
   await pag.goto(BASE + '/login');
   await pag.getByLabel('Correo').fill(email);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => u.pathname !== '/login', { timeout: 30000 });
   return { ctx, pag };
@@ -66,7 +66,7 @@ const foto = (pag, nombre) => pag.screenshot({ path: `${CAPT}ajustes-${nombre}.p
 let emailCreado = null;
 const datos = RAIZ + 'datos-kohinor/';
 try {
-  const { ctx, pag } = await sesion('propietario@mostrador.test');
+  const { ctx, pag } = await sesion('propietario@facturador.test');
   await pag.goto(BASE + '/ajustes');
   await pag.getByRole('heading', { name: 'Ajustes' }).waitFor();
   await pag.getByLabel('Razón social').waitFor();
@@ -154,7 +154,7 @@ try {
   await servicio.from('sri_firma').delete().eq('id', 1);
   await pag.reload(); await pestana(pag, 'Facturación electrónica');
   await pag.getByTestId('estado-firma').getByText('Sin firma').waitFor();
-  const archivoP12 = join(mkdtempSync(join(tmpdir(), 'mostrador-p12-')), 'firma.p12');
+  const archivoP12 = join(mkdtempSync(join(tmpdir(), 'facturador-p12-')), 'firma.p12');
   writeFileSync(archivoP12, crearP12('Clave$Ui-1'));
   await pag.locator('#archivo-p12').setInputFiles(archivoP12);
   await pag.getByLabel('Clave de la firma').fill('equivocada');
@@ -207,7 +207,7 @@ try {
   const [descarga] = await Promise.all([pag.waitForEvent('download'), pag.getByRole('button', { name: 'Descargar respaldo' }).click()]);
   const ruta = await descarga.path();
   const resp = JSON.parse(readFileSync(ruta, 'utf8'));
-  const nProd = (await rest(await token('propietario@mostrador.test'), 'productos?select=id&limit=1')).total;
+  const nProd = (await rest(await token('propietario@facturador.test'), 'productos?select=id&limit=1')).total;
   assert.ok(Math.abs(resp.productos.length - nProd) <= 25, `productos ${resp.productos.length} vs ${nProd}`);
   assert.ok(resp.ventas.length > 0 && resp.ventas[0].items?.length > 0, 'ventas con sus líneas');
   await pag.getByTestId('resumen-respaldo').waitFor();
@@ -267,8 +267,8 @@ try {
     const final = await pag.getByTestId('import-listo').innerText();
     console.log('  resultado:', final.replace(/\s+/g, ' '));
     await foto(pag, 'importar-listo-1366');
-    const tk = await token('propietario@mostrador.test');
-    const tkCaj = await token('cajero@mostrador.test');
+    const tk = await token('propietario@facturador.test');
+    const tkCaj = await token('cajero@facturador.test');
     const nProductos = (await rest(tk, 'productos?select=id&limit=1')).total;
     const nClientes = (await rest(tk, 'clientes?select=id&limit=1')).total;
     const nCostos = (await rest(tk, 'producto_costos?select=producto_id&limit=1')).total;
@@ -354,7 +354,7 @@ try {
 
   // ---------------------------------------------------------------- Teléfono 390x844 y capturas
   console.log('Capturas');
-  const m = await sesion('propietario@mostrador.test', 390, 844);
+  const m = await sesion('propietario@facturador.test', 390, 844);
   await m.pag.goto(BASE + '/ajustes'); await m.pag.getByLabel('Razón social').waitFor();
   for (const [n, id] of [['Negocio', 'negocio'], ['Usuarios', 'usuarios'], ['Facturación electrónica', 'facturacion'], ['Importar datos', 'importar'], ['Respaldo', 'respaldo']]) {
     await pestana(m.pag, n); await m.pag.waitForTimeout(1200);
@@ -363,7 +363,7 @@ try {
     await foto(m.pag, `${id}-390`);
   }
   ok('capturas de 390 px sin desbordes horizontales');
-  const d = await sesion('propietario@mostrador.test', 1366, 768);
+  const d = await sesion('propietario@facturador.test', 1366, 768);
   await d.pag.goto(BASE + '/ajustes'); await d.pag.getByLabel('Razón social').waitFor();
   for (const [n, id] of [['Usuarios', 'usuarios'], ['Facturación electrónica', 'facturacion'], ['Importar datos', 'importar']]) { await pestana(d.pag, n); await d.pag.waitForTimeout(800); await foto(d.pag, `${id}-1366`); }
   await nav.close();

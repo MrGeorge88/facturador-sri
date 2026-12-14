@@ -1,6 +1,6 @@
-# Especificación — Mostrador (v1)
+# Especificación — Facturador SRI (v1)
 
-**Mostrador**: punto de venta, inventario, compras y facturación electrónica del SRI para
+**Facturador SRI**: punto de venta, inventario, compras y facturación electrónica del SRI para
 pequeños negocios en Ecuador (por ejemplo, un almacén de repuestos, una ferretería o una tienda).
 Puede importar los datos de Kohinor para quien viene de ese sistema.
 Este documento es el **contrato** entre la base de datos y la app. Si algo del código

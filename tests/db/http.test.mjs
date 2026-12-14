@@ -18,7 +18,7 @@ const opciones = { auth: { persistSession: false, autoRefreshToken: false } };
 const cliente = () => createClient(URL, env.NEXT_PUBLIC_SUPABASE_ANON_KEY, opciones);
 const entrar = async (email) => {
   const sb = cliente();
-  const { error } = await sb.auth.signInWithPassword({ email, password: 'mostrador1234' });
+  const { error } = await sb.auth.signInWithPassword({ email, password: 'facturador1234' });
   assert.equal(error, null);
   return sb;
 };
@@ -29,10 +29,10 @@ test('HTTP: anon, cajero, contadora y propietario por la puerta (supabase-js)', 
   assert.ok(a.error, 'anon no lee productos');
   const ar = await anon.rpc('mi_perfil');
   assert.ok(ar.error, 'anon no llama RPC');
-  const mal = await anon.auth.signInWithPassword({ email: 'cajero@mostrador.test', password: 'mala' });
+  const mal = await anon.auth.signInWithPassword({ email: 'cajero@facturador.test', password: 'mala' });
   assert.ok(mal.error);
 
-  const cajero = await entrar('cajero@mostrador.test');
+  const cajero = await entrar('cajero@facturador.test');
   assert.equal((await cajero.rpc('mi_perfil')).data.rol, 'cajero');
   const prods = await cajero.from('productos').select('id, codigo, precio, stock').order('updated_at').limit(1000);
   assert.equal(prods.error, null);
@@ -51,13 +51,13 @@ test('HTTP: anon, cajero, contadora y propietario por la puerta (supabase-js)', 
     pagos: [{ metodo: 'efectivo', monto: 230 }] } });
   assert.match(cf.error.message, /consumidor final no se puede facturar más de \$50/);
 
-  const contadora = await entrar('contadora@mostrador.test');
+  const contadora = await entrar('contadora@facturador.test');
   const kc = await contadora.from('producto_costos').select('producto_id').limit(5);
   assert.equal(kc.data.length, 5);
   const iva = await contadora.rpc('reporte_iva', { p_anio: 2026, p_mes: 11 });
   assert.equal(iva.error, null);
 
-  const dueno = await entrar('propietario@mostrador.test');
+  const dueno = await entrar('propietario@facturador.test');
   const cfg = await dueno.from('config').select('*').single();
   assert.equal(cfg.data.ruc, '1711111110001');
   const caja = await dueno.rpc('reporte_caja', { p_fecha: '2026-01-01' });
@@ -72,7 +72,7 @@ test('HTTP: anon, cajero, contadora y propietario por la puerta (supabase-js)', 
     authorization: `Bearer ${env.NEXT_PUBLIC_SUPABASE_ANON_KEY}` } });
   assert.equal(noAdmin.status, 403);
   // crear, banear y borrar un usuario temporal
-  const email = `temporal-${Date.now()}@mostrador.test`;
+  const email = `temporal-${Date.now()}@facturador.test`;
   const nuevo = await svc.auth.admin.createUser({ email, password: 'temporal1', email_confirm: true, user_metadata: { nombre: 'T' } });
   assert.equal(nuevo.error, null);
   const t = cliente();

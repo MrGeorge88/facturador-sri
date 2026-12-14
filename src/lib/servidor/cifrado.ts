@@ -8,7 +8,7 @@ function clave(): Buffer {
   const secreto = process.env.SRI_FIRMA_SECRETO;
   if (!secreto || secreto.length < 16) throw new Error('Falta configurar SRI_FIRMA_SECRETO (mínimo 16 caracteres) en el servidor.');
   if (claveCache?.secreto === secreto) return claveCache.clave;
-  const k = scryptSync(secreto, 'mostrador-sri-firma-v1', 32);
+  const k = scryptSync(secreto, 'facturador-sri-firma-v1', 32);
   claveCache = { secreto, clave: k };
   return k;
 }

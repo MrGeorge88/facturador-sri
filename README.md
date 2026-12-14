@@ -1,9 +1,13 @@
-# Mostrador
+# Facturador SRI
 
 **Punto de venta, inventario y facturación electrónica del SRI para pequeños negocios en Ecuador.
 Código abierto y sin mensualidad.**
 
-Mostrador nació para ayudar a un almacén de barrio en Quito que pagaba $130 al mes por su sistema de
+> Facturador SRI es un proyecto independiente de código abierto. No es un producto del Servicio de
+> Rentas Internas (SRI) ni está afiliado a él; usa los servicios web públicos del SRI para autorizar
+> las facturas, como cualquier sistema de facturación.
+
+Facturador SRI nació para ayudar a un almacén de barrio en Quito que pagaba $130 al mes por su sistema de
 facturación. Desde noviembre de 2026 factura en el ambiente de Producción del SRI. Lo publicamos para
 que cualquier negocio pequeño pueda usarlo y cualquier técnico pueda instalarlo.
 
@@ -13,7 +17,7 @@ Creado por [mentoria.build](https://mentoria.build).
 
 ## Para el dueño del negocio: qué hace
 
-| Necesita | Mostrador lo hace así |
+| Necesita | Facturador SRI lo hace así |
 |---|---|
 | **Facturar rápido** | Busca el producto escribiendo lo que pide el cliente, pone la cédula y cobra. La factura sale autorizada por el SRI en menos de un minuto. |
 | **Imprimir o mandar la factura** | Ticket de 80 mm para impresora térmica, o envío por WhatsApp. |
@@ -32,7 +36,7 @@ Está pensado para personas que no son técnicas: letra grande, botones grandes 
 
 - **El programa: $0.** No hay licencia ni mensualidad.
 - **La firma electrónica (.p12): la paga usted a la entidad que la emite**, como con cualquier sistema.
-  Con Mostrador, usted mismo la sube en *Ajustes → Facturación electrónica*: elige el archivo, escribe
+  Con Facturador SRI, usted mismo la sube en *Ajustes → Facturación electrónica*: elige el archivo, escribe
   la clave y listo. Nadie tiene que cobrarle por ese paso.
 - **El servidor:** con los planes gratuitos de Supabase y Vercel puede costar $0. Lea
   [«Lo que limitan los planes gratuitos»](docs/PUESTA-EN-MARCHA.md#lo-que-limitan-los-planes-gratuitos):
@@ -93,8 +97,8 @@ cp dev/claves.env .env.local
 npm run dev               # http://localhost:3000
 ```
 
-Usuarios de prueba de la pila local: `propietario@mostrador.test`, `cajero@mostrador.test`,
-`contadora@mostrador.test` (contraseña `mostrador1234`). Las claves de `dev/` son solo para su
+Usuarios de prueba de la pila local: `propietario@facturador.test`, `cajero@facturador.test`,
+`contadora@facturador.test` (contraseña `facturador1234`). Las claves de `dev/` son solo para su
 computadora; nunca las use en un servidor real.
 
 | Comando | Qué hace |

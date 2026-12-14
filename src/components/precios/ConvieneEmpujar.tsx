@@ -10,7 +10,7 @@ import { useMas } from './datos';
 const GRUPOS: Record<GrupoEmpujar, { titulo: string; explica: string; clase: string }> = {
   estrellas: { titulo: 'Estrellas', explica: 'Se venden mucho y dejan buen margen. Que nunca falten en bodega.', clase: 'fill-ok' },
   mueven: { titulo: 'Mueven caja con margen bajo', explica: 'Se venden mucho pero ganan poco. Un aumento pequeño de precio rinde bastante.', clase: 'fill-aviso' },
-  buenMargen: { titulo: 'Buen margen y se venden poco', explica: 'Ganan bien pero salen poco. Ofrézcalos en el mostrador.', clase: 'fill-info' },
+  buenMargen: { titulo: 'Buen margen y se venden poco', explica: 'Ganan bien pero salen poco. Ofrézcalos en el facturador.', clase: 'fill-info' },
   revisar: { titulo: 'Revisar', explica: 'Se venden poco y ganan poco. Revise si vale la pena tenerlos.', clase: 'fill-peligro' },
 };
 const ORDEN: GrupoEmpujar[] = ['estrellas', 'mueven', 'buenMargen', 'revisar'];

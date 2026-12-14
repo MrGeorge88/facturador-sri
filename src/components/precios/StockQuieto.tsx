@@ -87,7 +87,7 @@ export function StockQuieto({ filas }: { filas: FilaProducto[] }) {
         await ofertaFijar(plan.items.slice(k, k + LOTE).map(({ q, o }) => ({ producto_id: q.f.p.id, precio_oferta: o.sinIva })));
       }
       await sincronizar();
-      toast.ok(`${plan.items.length} ${plan.items.length === 1 ? 'artículo en oferta' : 'artículos en oferta'}. El mostrador ya cobra ese precio.`);
+      toast.ok(`${plan.items.length} ${plan.items.length === 1 ? 'artículo en oferta' : 'artículos en oferta'}. El facturador ya cobra ese precio.`);
       setSel(new Set());
     } catch (e) {
       toast.error(e);
@@ -214,7 +214,7 @@ export function StockQuieto({ filas }: { filas: FilaProducto[] }) {
                   {confirmando ? (
                     <Confirmacion
                       verbo="Poner en oferta" titulo={`¿Poner ${plan.n} ${plan.n === 1 ? 'artículo' : 'artículos'} en oferta?`} cargando={ocupado === 'plan'} onConfirmar={ponerOferta} onCancelar={() => setConfirmando(false)}
-                      mensaje={<>El mostrador cobrará el precio de oferta desde ahora. Perderá {dinero(plan.perdida)} frente al costo si se vende todo. Puede quitar la oferta cuando quiera.</>}
+                      mensaje={<>El facturador cobrará el precio de oferta desde ahora. Perderá {dinero(plan.perdida)} frente al costo si se vende todo. Puede quitar la oferta cuando quiera.</>}
                     />
                   ) : <Boton tamano="xl" bloque onClick={() => setConfirmando(true)} data-testid="btn-poner-oferta">Poner en oferta</Boton>}
                 </>
@@ -242,7 +242,7 @@ export function StockQuieto({ filas }: { filas: FilaProducto[] }) {
             {masOfertas.hayMas ? <Boton variante="secundario" onClick={masOfertas.verMas}>Ver más ({masOfertas.faltan})</Boton> : null}
             {quitando ? (
               <Confirmacion peligro verbo="Quitar todas las ofertas" titulo={`¿Quitar las ${ofertas.length} ofertas?`} cargando={ocupado === 'todas'} onConfirmar={() => void quitar(ofertas.map((f) => f.p.id), 'todas')} onCancelar={() => setQuitando(null)}
-                mensaje="Todos esos artículos vuelven a su precio normal en el mostrador." />
+                mensaje="Todos esos artículos vuelven a su precio normal en el facturador." />
             ) : ofertas.length > 1 ? <Boton variante="peligro" onClick={() => setQuitando('todas')}>Quitar todas las ofertas</Boton> : null}
 
             <div className="rounded-xl bg-fondo-suave p-4">

@@ -1,5 +1,5 @@
 -- =====================================================================================
--- Mostrador · instalación de la base de datos en Supabase
+-- Facturador SRI · instalación de la base de datos en Supabase
 -- ARCHIVO GENERADO por scripts/armar-instalar.mjs a partir de supabase/migrations/ (no lo edite a mano:
 -- edite las migraciones y vuelva a correr `node scripts/armar-instalar.mjs`).
 --
@@ -16,12 +16,12 @@
 begin;
 
 -- ⚠⚠⚠ CAMBIE ESTE CORREO (entre las comillas) ⚠⚠⚠
-select set_config('mostrador.correo_propietario', 'ESCRIBA-AQUI-EL-CORREO-DEL-DUENO@gmail.com', true);
+select set_config('facturador.correo_propietario', 'ESCRIBA-AQUI-EL-CORREO-DEL-DUENO@gmail.com', true);
 
 do $$
 begin
-  if current_setting('mostrador.correo_propietario') ilike 'escriba-aqui%'
-     or current_setting('mostrador.correo_propietario') !~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$' then
+  if current_setting('facturador.correo_propietario') ilike 'escriba-aqui%'
+     or current_setting('facturador.correo_propietario') !~ '^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$' then
     raise exception 'Escriba el correo del dueño en la línea marcada con ⚠ al inicio de este archivo y vuelva a pulsar Run.';
   end if;
   if exists (select 1 from information_schema.tables where table_schema = 'public' and table_name = 'productos') then
@@ -3761,7 +3761,7 @@ alter default privileges in schema public revoke all on functions from anon, aut
 select public._aplicar_permisos();
 
 -- ===================================================================================== cierre
-update public.config set propietario_email = lower(btrim(current_setting('mostrador.correo_propietario'))) where id = 1;
+update public.config set propietario_email = lower(btrim(current_setting('facturador.correo_propietario'))) where id = 1;
 -- Registro de lo instalado (mismo formato que la CLI de Supabase), por si después se usa `supabase db push`.
 create schema if not exists supabase_migrations;
 create table if not exists supabase_migrations.schema_migrations (version text primary key);

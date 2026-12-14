@@ -66,7 +66,7 @@ export function NuevoProductoModal({
     >
       <div className="space-y-4" data-testid="modal-nuevo-producto">
         <p className="text-base text-suave">Se crea con stock 0; el stock entra cuando ingrese la compra. El costo de esta factura queda como su costo.</p>
-        <Campo label="Código" value={codigo} onChange={(e) => setCodigo(e.target.value)} requerido ayuda="El código con que lo va a buscar en el mostrador" />
+        <Campo label="Código" value={codigo} onChange={(e) => setCodigo(e.target.value)} requerido ayuda="El código con que lo va a buscar en el facturador" />
         <Campo label="Nombre" value={nombre} onChange={(e) => setNombre(e.target.value)} requerido />
         <Campo label="Categoría" value={categoria} onChange={(e) => setCategoria(e.target.value)} ayuda="Opcional (por ejemplo FILTROS)" />
         <CampoNumero

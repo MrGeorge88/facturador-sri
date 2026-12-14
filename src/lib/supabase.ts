@@ -14,7 +14,7 @@ export function obtenerSupabase(): SupabaseClient {
     );
   }
   cliente = createClient(url, clave, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'mostrador-auth' },
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false, storageKey: 'facturador-auth' },
   });
   return cliente;
 }

@@ -25,7 +25,7 @@ const BACKOFF_MS = [3000, 4000, 8000, 15000, 30000];
 // (y se borra al cerrar sesión, ver limpiarLocal).
 let usuarioCola = 'anonimo';
 export const fijarUsuarioCola = (u: string | null | undefined) => { usuarioCola = u || 'anonimo'; };
-const clave = (id: number) => `mostrador:conteo:${usuarioCola}:${id}:cola`;
+const clave = (id: number) => `facturador:conteo:${usuarioCola}:${id}:cola`;
 
 function leerCola(id: number): Record<number, number> {
   try { return JSON.parse(localStorage.getItem(clave(id)) ?? '{}'); } catch { return {}; }

@@ -66,7 +66,7 @@ export function Shell({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => { setMasAbierto(false); }, [pathname]);
-  useEffect(() => { document.title = `${actual ? `${actual.titulo} · ` : ''}Mostrador`; }, [actual]);
+  useEffect(() => { document.title = `${actual ? `${actual.titulo} · ` : ''}Facturador SRI`; }, [actual]);
 
   const esperandoCatalogo = sync.primeraCarga && catalogo.total === 0 && actual?.id !== 'ajustes';
 

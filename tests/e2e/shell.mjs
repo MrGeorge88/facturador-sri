@@ -14,7 +14,7 @@ const USUARIOS = {
 };
 const nav = await pw.chromium.launch();
 const conteoIDB = (pag) => pag.evaluate(() => new Promise((res) => {
-  const r = indexedDB.open('mostrador-local');
+  const r = indexedDB.open('facturador-local');
   r.onerror = () => res(null);
   r.onsuccess = () => { const db = r.result; const o = {}; let n = 0; const ss = [...db.objectStoreNames];
     ss.forEach((s) => { const c = db.transaction(s).objectStore(s).count(); c.onsuccess = () => { o[s] = c.result; if (++n === ss.length) res(o); }; }); };
@@ -25,8 +25,8 @@ for (const [rol, esp] of Object.entries(USUARIOS)) {
   const errores = []; pag.on('pageerror', (e) => errores.push(e.message));
   await pag.goto(base + '/vender'); // sin sesión → login
   await pag.waitForURL(/\/login/);
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`);
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => u.pathname === esp.inicio, { timeout: 15000 });
   await pag.locator('aside nav a').first().waitFor({ timeout: 15000 });
@@ -48,7 +48,7 @@ for (const [rol, esp] of Object.entries(USUARIOS)) {
   }
   if (rol === 'propietario') {
     const r = await pag.evaluate(() => {
-      const n = window.__mostrador; const t = performance.now();
+      const n = window.__facturador; const t = performance.now();
       const pr = n.buscarProductos('manguera comb'); const dt = performance.now() - t;
       return { nombres: pr.map((p) => p.nombre), ms: dt, tildes: n.buscarProductos('LIMPIAPARABRISAS').length, cli: n.buscarClientes('1').length };
     });

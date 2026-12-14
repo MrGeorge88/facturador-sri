@@ -147,7 +147,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   const salir = useCallback(async () => {
     hayDatos.current = false;
     await detenerDatos();
-    try { localStorage.removeItem('mostrador:ultima-actividad'); } catch { /* sin almacenamiento */ }
+    try { localStorage.removeItem('facturador:ultima-actividad'); } catch { /* sin almacenamiento */ }
     try { await obtenerSupabase().auth.signOut(); } catch { /* ya sin sesión */ }
     setSesion(null);
   }, []);
@@ -161,7 +161,7 @@ export function SesionProvider({ children }: { children: ReactNode }) {
   const horas = Math.min(72, Math.max(1, Number(config.sesion_horas) || 10));
   useEffect(() => {
     if (!uid) return;
-    const CLAVE = 'mostrador:ultima-actividad';
+    const CLAVE = 'facturador:ultima-actividad';
     const leer = () => { try { return Number(localStorage.getItem(CLAVE)) || 0; } catch { return 0; } };
     const marcar = () => { try { localStorage.setItem(CLAVE, String(Date.now())); } catch { /* sin almacenamiento */ } };
     const revisar = () => {

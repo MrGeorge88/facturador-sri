@@ -1,5 +1,5 @@
 // Ayuda para pruebas de la base.
-// Usa una base APARTE (mostrador_pruebas) en el mismo Postgres local (127.0.0.1:54322), para no
+// Usa una base APARTE (facturador_pruebas) en el mismo Postgres local (127.0.0.1:54322), para no
 // tocar los datos de desarrollo. Se recrea sola cuando cambian las migraciones.
 // Cada prueba corre en una transacción que se revierte al final.
 import fs from 'node:fs';
@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const BASE = process.env.MOSTRADOR_BD_PRUEBAS || 'mostrador_pruebas';
+const BASE = process.env.FACTURADOR_BD_PRUEBAS || 'facturador_pruebas';
 const CONEXION = { host: '127.0.0.1', port: Number(process.env.PUERTO_PG || 54322), user: 'postgres' };
 
 export const USUARIOS = {

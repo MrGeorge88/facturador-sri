@@ -28,7 +28,7 @@ export async function iniciarDatos(usuarioId: string, rol: Rol): Promise<void> {
   await prepararLocal(usuarioId, rol);
   await cargarCatalogoLocal();
   // Ganchos para pruebas E2E y depuración desde la consola del navegador.
-  if (typeof window !== 'undefined') (window as unknown as Record<string, unknown>).__mostrador = { buscarProductos, buscarClientes, sincronizar };
+  if (typeof window !== 'undefined') (window as unknown as Record<string, unknown>).__facturador = { buscarProductos, buscarClientes, sincronizar };
   cargarConfig().catch(() => undefined);
   await sincronizar();
 }

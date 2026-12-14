@@ -44,12 +44,12 @@ export const ETIQUETA_METODO: Record<MetodoPago, string> = {
 };
 
 const CSS_IMPRESION = `
-.mostrador-ticket-impresion{display:none}
+.facturador-ticket-impresion{display:none}
 @media print{
   @page{size:80mm auto;margin:0}
   html,body{background:#fff!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important}
-  body>*:not(.mostrador-ticket-impresion){display:none!important}
-  .mostrador-ticket-impresion{display:block!important;width:80mm;margin:0;padding:3mm 4mm;color:#000;background:#fff}
+  body>*:not(.facturador-ticket-impresion){display:none!important}
+  .facturador-ticket-impresion{display:block!important;width:80mm;margin:0;padding:3mm 4mm;color:#000;background:#fff}
 }`;
 
 /** Encabezado gráfico del ticket. Vacío a propósito: el ticket muestra el nombre del negocio de Ajustes.
@@ -150,7 +150,7 @@ export function Ticket({ datos, className }: { datos: TicketDatos; className?: s
       >
         <Contenido d={datos} />
       </div>
-      {montado ? createPortal(<div className="mostrador-ticket-impresion" data-testid="ticket-impresion"><Contenido d={datos} /></div>, document.body) : null}
+      {montado ? createPortal(<div className="facturador-ticket-impresion" data-testid="ticket-impresion"><Contenido d={datos} /></div>, document.body) : null}
     </>
   );
 }

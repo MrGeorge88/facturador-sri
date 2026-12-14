@@ -39,7 +39,7 @@ async function ingresar(ctx, email) {
   const pag = await ctx.newPage();
   await pag.goto(BASE + '/login');
   await pag.getByLabel('Correo').fill(email);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => u.pathname !== '/login', { timeout: 30000 });
   return pag;
@@ -80,8 +80,8 @@ async function pasada(nombre, cpu) {
   if (cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: cpu });
   const red = contador(pag);
   await pag.goto(BASE + '/login');
-  await pag.getByLabel('Correo').fill('propietario@mostrador.test');
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill('propietario@facturador.test');
+  await pag.locator('#clave').fill('facturador1234');
   const t0 = Date.now();
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await esperarCatalogo(pag);
@@ -177,7 +177,7 @@ if (CAPTURAS) {
   for (const [ancho, alto] of [[390, 844], [1366, 768]]) {
     for (const rol of ['propietario', 'cajero', 'contadora']) {
       const ctx = await nav.newContext({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
-      const pag = await ingresar(ctx, `${rol}@mostrador.test`);
+      const pag = await ingresar(ctx, `${rol}@facturador.test`);
       await pag.waitForTimeout(6000); // primera sincronización (en 390 px el indicador no muestra el texto)
       const rutas = [...pantallas(rol)];
       if (rol === 'propietario') rutas.push(`/inventario/${det.producto}`, `/clientes/${det.cliente}`, `/cuentas/${det.cuenta}`, '/login-salida');

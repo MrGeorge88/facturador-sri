@@ -1,5 +1,5 @@
 -- =====================================================================================
--- Mostrador · LIMPIEZA DE PRUEBAS (se corre UNA vez, antes del día del cambio)
+-- Facturador SRI · LIMPIEZA DE PRUEBAS (se corre UNA vez, antes del día del cambio)
 --
 -- Qué hace: borra todo lo que se hizo para probar el sistema y lo deja como recién cargado.
 --   SE BORRA:   ventas, facturas y notas de crédito de prueba (con sus XML), cuentas abiertas y

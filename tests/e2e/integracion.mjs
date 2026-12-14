@@ -28,7 +28,7 @@ const ok = (m) => { n++; console.log('  ok', m); };
 const { sri, reiniciarSri, cerrar: cerrarSri } = await iniciarSriFalso();
 
 async function token(email) {
-  const r = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'mostrador1234' }) });
+  const r = await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'facturador1234' }) });
   return (await r.json()).access_token;
 }
 async function rpc(tk, nombre, args) {
@@ -55,7 +55,7 @@ async function sesion(email, { ancho = 1366, alto = 768, volver } = {}) {
   pag.on('pageerror', (e) => errores.push(`${email} pageerror: ${e.message}`));
   await pag.goto(BASE + (volver ? `/login?volver=${encodeURIComponent(volver)}` : '/login'));
   await pag.getByLabel('Correo').fill(email);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => u.pathname !== '/login', { timeout: 30000 });
   await pag.waitForFunction(() => document.body.innerText.includes('Catálogo al día'), null, { timeout: 120000 });
@@ -63,7 +63,7 @@ async function sesion(email, { ancho = 1366, alto = 768, volver } = {}) {
 }
 const foto = (pag, nombre) => pag.screenshot({ path: `${CAPT}integracion-${nombre}.png` });
 
-const tkP = await token('propietario@mostrador.test');
+const tkP = await token('propietario@facturador.test');
 // Datos de prueba: dos productos con stock y precio bajo, un cliente con cédula.
 const prods = (await db.query(`select id, codigo, precio from productos where activo and unidad = 'UND' and precio_oferta is null
                                  and precio between 1 and 8 and stock > 20 and iva_pct = 15 order by id limit 2`)).rows;
@@ -94,13 +94,13 @@ async function venderEnCaja(pag, { codigos, conCliente = true }) {
 try {
   // ============================================================ firma desechable + producción
   console.log('Preparación');
-  const { ctx: cP, pag: p } = await sesion('propietario@mostrador.test');
+  const { ctx: cP, pag: p } = await sesion('propietario@facturador.test');
   await p.getByTestId('modo-pruebas').waitFor();
   ok('en ambiente de pruebas se ve el aviso fijo "MODO PRUEBAS"');
   await p.goto(BASE + '/ajustes');
   await p.getByRole('tab', { name: 'Facturación electrónica' }).click();
   await p.getByTestId('estado-firma').waitFor();
-  const archivo = join(mkdtempSync(join(tmpdir(), 'mostrador-int-')), 'firma.p12');
+  const archivo = join(mkdtempSync(join(tmpdir(), 'facturador-int-')), 'firma.p12');
   writeFileSync(archivo, crearP12('Desechable-1'));
   await p.locator('#archivo-p12').setInputFiles(archivo);
   await p.getByLabel('Clave de la firma').fill('Desechable-1');
@@ -289,7 +289,7 @@ try {
 
   // ============================================================ cajero: sin crédito y conteo a ciegas real
   console.log('Cajero');
-  const { ctx: cC, pag: c } = await sesion('cajero@mostrador.test');
+  const { ctx: cC, pag: c } = await sesion('cajero@facturador.test');
   await venderEnCaja(c, { codigos: [prods[0].codigo] });
   assert.equal(await c.getByRole('radio', { name: 'Crédito' }).count(), 0, 'el cajero no ve "Crédito"');
   ok('el cajero no ve la forma de pago "Crédito" (el propietario no lo permitió)');
@@ -298,7 +298,7 @@ try {
   const { conteo_id } = await rpc(tkP, 'conteo_abrir', { p_nombre: 'Integración a ciegas', p_ciego: true, p_alcance: null });
   await c.goto(`${BASE}/inventario/conteo/${conteo_id}`);
   await c.getByText('Conteo a ciegas').waitFor();
-  const tkC = await token('cajero@mostrador.test');
+  const tkC = await token('cajero@facturador.test');
   await rpc(tkC, 'conteo_registrar', { p_conteo_id: conteo_id, p_producto_id: prods[0].id, p_contado: 3 });
   const vista = await (await fetch(`${env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/v_conteo_items?conteo_id=eq.${conteo_id}&select=producto_id,contado,stock_sistema`, { headers: { apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY, authorization: `Bearer ${tkC}` } })).json();
   assert.equal(vista[0].stock_sistema, null);
@@ -312,18 +312,18 @@ try {
 
   // ============================================================ login: vuelve con la consulta; no sale del sitio (A7, H12)
   console.log('Login');
-  const { ctx: c1, pag: l1 } = await sesion('propietario@mostrador.test', { volver: `/precios?producto=${prods[0].id}` });
+  const { ctx: c1, pag: l1 } = await sesion('propietario@facturador.test', { volver: `/precios?producto=${prods[0].id}` });
   assert.equal(new URL(l1.url()).pathname + new URL(l1.url()).search, `/precios?producto=${prods[0].id}`);
   ok('tras el login vuelve a /precios?producto=… con la consulta');
   // sesión que se queda sola: se cierra (H16)
-  await l1.evaluate(() => localStorage.setItem('mostrador:ultima-actividad', String(Date.now() - 30 * 3600_000)));
+  await l1.evaluate(() => localStorage.setItem('facturador:ultima-actividad', String(Date.now() - 30 * 3600_000)));
   await l1.reload();
   await l1.waitForURL(/\/login/, { timeout: 20000 });
-  const idb = await l1.evaluate(() => new Promise((res) => { const r = indexedDB.open('mostrador-local'); r.onsuccess = () => { const d = r.result; const t = d.transaction('clientes').objectStore('clientes').count(); t.onsuccess = () => res(t.result); }; r.onerror = () => res(-1); }));
+  const idb = await l1.evaluate(() => new Promise((res) => { const r = indexedDB.open('facturador-local'); r.onsuccess = () => { const d = r.result; const t = d.transaction('clientes').objectStore('clientes').count(); t.onsuccess = () => res(t.result); }; r.onerror = () => res(-1); }));
   assert.equal(idb, 0, 'se borraron los datos locales');
   ok('sesión sin uso por más de las horas configuradas: se cierra sola y borra los datos del equipo');
   await c1.close();
-  const { ctx: c2, pag: l2 } = await sesion('propietario@mostrador.test', { volver: '/\\evil.example' });
+  const { ctx: c2, pag: l2 } = await sesion('propietario@facturador.test', { volver: '/\\evil.example' });
   assert.equal(new URL(l2.url()).origin, new URL(BASE).origin);
   assert.equal(new URL(l2.url()).pathname, '/vender');
   ok('volver=/\\evil.example no sale del sitio');

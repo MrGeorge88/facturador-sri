@@ -169,7 +169,7 @@ export function PestanaNegocio() {
               descripcion="Apagado (recomendado): solo usted fía. Para los talleres está la cuenta abierta. El sistema no lleva el cobro de esos créditos." />
           </div>
           <CampoNumero label="Cerrar la sesión sola después de" prefijo="" sufijo="horas sin uso" decimales={0} min={1} max={72} valor={f.sesion_horas ?? 10}
-            onCambio={(v) => poner('sesion_horas', v ?? 10)} ayuda="Para el computador del mostrador: si nadie lo usa, pide la clave otra vez." />
+            onCambio={(v) => poner('sesion_horas', v ?? 10)} ayuda="Para el computador del facturador: si nadie lo usa, pide la clave otra vez." />
         </div>
       </Tarjeta>
 

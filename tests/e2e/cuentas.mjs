@@ -14,7 +14,7 @@ const SUPA = env.NEXT_PUBLIC_SUPABASE_URL, ANON = env.NEXT_PUBLIC_SUPABASE_ANON_
 
 // ---------------------------------------------------------------- API REST (verificación independiente de la pantalla)
 async function token(rol) {
-  const r = await fetch(`${SUPA}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `${rol}@mostrador.test`, password: 'mostrador1234' }) });
+  const r = await fetch(`${SUPA}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `${rol}@facturador.test`, password: 'facturador1234' }) });
   const j = await r.json(); assert.ok(j.access_token, `login REST ${rol}`); return j.access_token;
 }
 const api = (tk) => async (ruta, opciones = {}) => {
@@ -53,8 +53,8 @@ async function sesion(rol, viewport = { width: 1366, height: 768 }) {
   });
   await pag.goto(base + '/login');
   await pag.getByLabel('Correo').waitFor({ timeout: 90000 });
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`);
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20000 });
   await pag.waitForFunction(() => /al día/i.test(document.body.innerText), null, { timeout: 90000 });

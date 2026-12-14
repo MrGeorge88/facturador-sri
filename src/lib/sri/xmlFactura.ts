@@ -81,7 +81,7 @@ export interface Pago {
 
 export interface DatosFactura extends DatosComunes {
   pagos: Pago[];
-  /** Número de guía de remisión 001-001-000000001 (raro en mostrador). */
+  /** Número de guía de remisión 001-001-000000001 (raro en facturador). */
   guiaRemision?: string | null;
 }
 

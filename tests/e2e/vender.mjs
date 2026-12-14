@@ -19,7 +19,7 @@ const log = (...a) => console.log(...a);
 
 // ---------------------------------------------------------------- REST
 async function token(rol) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `${rol}@mostrador.test`, password: 'mostrador1234' }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'Content-Type': 'application/json' }, body: JSON.stringify({ email: `${rol}@facturador.test`, password: 'facturador1234' }) });
   return (await r.json()).access_token;
 }
 const rest = (tok) => async (ruta, opciones = {}) => {
@@ -56,8 +56,8 @@ async function sesion(rol, ancho = 1366, alto = 768, ruta = '/vender') {
   });
   await pag.goto(base + ruta);
   await pag.waitForURL(/\/login/);
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`);
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => u.pathname === ruta, { timeout: 20000 });
   if (ruta === '/vender') await pag.getByTestId('resultado-producto').first().waitFor({ timeout: 60000 }); // catálogo cargado (los más vendidos)
@@ -308,7 +308,7 @@ const hechas = {}; // numero de cada venta de la prueba
     igual(v[0].pagos[0].metodo, 'efectivo', 'pago en efectivo registrado');
     hechas.v1 = v[0].id;
   }
-  ok(await pag.evaluate(() => sessionStorage.getItem('mostrador-venta-borrador')) === null, 'el borrador se borró al facturar');
+  ok(await pag.evaluate(() => sessionStorage.getItem('facturador-venta-borrador')) === null, 'el borrador se borró al facturar');
   // Nueva venta con Enter/F2
   await pag.waitForTimeout(700);
   await pag.keyboard.press('F2');

@@ -54,13 +54,13 @@ export function PestanaRespaldo() {
         (q) => q.gte('fecha', `${desde}T00:00:00-05:00`).lt('fecha', `${new Date(Date.parse(`${hasta}T12:00:00Z`) + 86400000).toISOString().slice(0, 10)}T00:00:00-05:00`), 300);
       setEtapa('Armando el archivo…');
       const cuerpo = JSON.stringify({
-        generado: new Date().toISOString(), sistema: 'Mostrador', rango_ventas: { desde, hasta },
+        generado: new Date().toISOString(), sistema: 'Facturador SRI', rango_ventas: { desde, hasta },
         productos, producto_costos: costos, clientes, proveedores, ventas,
       });
       const blob = new Blob([cuerpo], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `respaldo-mostrador-${hoy}.json`;
+      a.download = `respaldo-facturador-${hoy}.json`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 10000);
       setResumen(`${conteo.productos} productos, ${conteo.clientes} clientes, ${conteo.proveedores} proveedores y ${conteo.ventas} ventas (${(blob.size / 1048576).toFixed(1)} MB).`);

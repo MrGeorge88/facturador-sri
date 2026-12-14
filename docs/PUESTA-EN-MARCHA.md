@@ -1,6 +1,6 @@
-# Puesta en marcha — Mostrador
+# Puesta en marcha — Facturador SRI
 
-Guía para el técnico que deja **Mostrador** funcionando en internet para un negocio: base de datos
+Guía para el técnico que deja **Facturador SRI** funcionando en internet para un negocio: base de datos
 en Supabase, la app en Vercel, la firma electrónica del SRI, la carga de datos y el día del cambio.
 Está pensada para hacerse con cuentas gratuitas (Supabase Free, Vercel Hobby y Google Drive para los
 respaldos); lea antes **«Lo que limitan los planes gratuitos»**, al final, porque el plan Hobby de
@@ -13,7 +13,7 @@ Siga los pasos en orden. Cada paso dice qué debe ver al terminar; si no lo ve, 
 
 - La cuenta de Google (o el correo) **del dueño del negocio**: las cuentas de Supabase y Vercel
   conviene que queden a su nombre, no al del técnico.
-- Una copia del repositorio de Mostrador en GitHub (un *fork* en la cuenta del dueño o del negocio).
+- Una copia del repositorio de Facturador SRI en GitHub (un *fork* en la cuenta del dueño o del negocio).
 - El archivo `.p12` de la firma electrónica del negocio y su clave.
 - El RUC del negocio, su establecimiento y el punto de emisión que va a usar (paso 7).
 - Los datos para la carga inicial: reportes de Kohinor si el negocio viene de ese sistema, o una hoja
@@ -28,7 +28,7 @@ Siga los pasos en orden. Cada paso dice qué debe ver al terminar; si no lo ve, 
    usando la cuenta del dueño.
 2. Si pide una organización: el nombre del negocio, tipo **Personal**, plan **Free**.
 3. **New project**:
-   - Name: `mostrador` (o el que prefiera).
+   - Name: `facturador` (o el que prefiera).
    - Database Password: pulse **Generate a password** y guárdela en un lugar seguro (la app no la
      pide, pero sirve para soporte).
    - Region: **East US (North Virginia)**. Queda junto a la región por defecto de Vercel
@@ -56,7 +56,7 @@ Debe ver: *Allow new users to sign up* apagado.
    `node scripts/armar-instalar.mjs` a partir de `supabase/migrations/`).
 2. Busque al inicio la línea marcada con **⚠⚠⚠**:
    ```sql
-   select set_config('mostrador.correo_propietario', 'ESCRIBA-AQUI-EL-CORREO-DEL-DUENO@gmail.com', true);
+   select set_config('facturador.correo_propietario', 'ESCRIBA-AQUI-EL-CORREO-DEL-DUENO@gmail.com', true);
    ```
    Cambie el correo entre comillas por el correo con el que **el dueño** va a ingresar a la app.
    Solo ese correo podrá quedar como propietario.
@@ -151,7 +151,7 @@ correo ni el repositorio. Si su panel muestra las claves nuevas (*publishable* /
 
    No agregue `SRI_URL_RECEPCION` ni `SRI_URL_AUTORIZACION`: son solo para pruebas automáticas.
 4. **Deploy**. Al terminar, abra la dirección que le dé Vercel (por ejemplo
-   `https://mostrador-xxxx.vercel.app`).
+   `https://facturador-sri-xxxx.vercel.app`).
 5. Compruebe: abra `https://SU-DIRECCION/api/salud`. Debe decir `"ok":true` y las cuatro variables en
    `true`; `SRI_URL_RECEPCION` y `SRI_URL_AUTORIZACION` en `false`.
 
@@ -176,7 +176,7 @@ después de» (10 h por defecto), *Obligado a llevar contabilidad* y la leyenda 
 según el RUC. **Guardar datos del negocio**.
 
 **Establecimiento y punto de emisión**: use un **punto de emisión nuevo**, que ningún otro sistema
-(ni facturero físico) esté usando en ese establecimiento, solo para Mostrador. Así la numeración
+(ni facturero físico) esté usando en ese establecimiento, solo para Facturador SRI. Así la numeración
 empieza limpia en `000000001` y no choca con la de otro programa. El código de establecimiento
 (`001`, `002`…) es el que consta en el RUC. Pida o defina ese punto de emisión en el SRI antes de
 pasar a Producción; si tiene dudas de cómo hacerlo para su caso, confírmelo con la contadora.
@@ -238,7 +238,7 @@ Lista (detalle técnico en `src/lib/sri/README.md`, «Checklist de la primera pr
    (0 si es nuevo; el último número emitido si continúa uno que ya se usaba).
 4. **Ajustes → Facturación → Ambiente: Producción** (pide confirmación). La franja roja desaparece.
 5. Haga una venta pequeña real y verifique que diga «Factura autorizada por el SRI». Desde ese
-   momento se vende solo en Mostrador.
+   momento se vende solo en Facturador SRI.
 
 **Qué pasa con las facturas de pruebas al pasar a Producción**: no son facturas (el SRI de
 producción no las conoce). Si quedó alguna sin anular, el sistema la muestra en rojo («Solo PRUEBAS:
@@ -334,7 +334,7 @@ De la revisión de seguridad independiente, lo que **no** se cambió en esta ver
   navegador. Actualizar a SheetJS ≥ 0.20.2 requiere bajarla de cdn.sheetjs.com (no está en npm);
   queda pendiente.
 - **Sesión en un equipo compartido**: la sesión dura hasta que se pulsa *Salir* o pasan las horas
-  configuradas sin uso. En el computador del mostrador, que cada persona use su usuario y pulse
+  configuradas sin uso. En el computador del facturador, que cada persona use su usuario y pulse
   *Salir* al irse.
 - Al **salir** con artículos de un conteo todavía sin enviar, esos conteos del equipo se borran (la
   pantalla avisa «No cierre esta pantalla» mientras haya pendientes).

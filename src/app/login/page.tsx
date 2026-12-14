@@ -83,7 +83,7 @@ export default function Login() {
           ) : null}
           <Boton type="submit" tamano="lg" bloque cargando={enviando}>Ingresar</Boton>
         </form>
-        <p className="text-center text-base text-suave">Mostrador · punto de venta y facturación electrónica</p>
+        <p className="text-center text-base text-suave">Facturador SRI · punto de venta y facturación electrónica<br /><span className="text-sm">Proyecto independiente, no afiliado al SRI.</span></p>
       </div>
     </main>
   );

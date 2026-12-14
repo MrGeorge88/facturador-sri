@@ -27,7 +27,7 @@ const sufijo = Date.now().toString(36);
 const creados = [];
 
 // ------------------------------------------------------------------ utilidades
-async function ingresar(email, clave = 'mostrador1234') {
+async function ingresar(email, clave = 'facturador1234') {
   const r = await fetch(`${URL_SB}/auth/v1/token?grant_type=password`, {
     method: 'POST', headers: { apikey: env.NEXT_PUBLIC_SUPABASE_ANON_KEY, 'content-type': 'application/json' },
     body: JSON.stringify({ email, password: clave }),
@@ -98,9 +98,9 @@ try {
     ok('/api/salud responde booleanos y ningún valor');
   }
 
-  const tProp = await ingresar('propietario@mostrador.test');
-  const tCaj = await ingresar('cajero@mostrador.test');
-  const tCont = await ingresar('contadora@mostrador.test');
+  const tProp = await ingresar('propietario@facturador.test');
+  const tCaj = await ingresar('cajero@facturador.test');
+  const tCont = await ingresar('contadora@facturador.test');
   assert.ok(tProp && tCaj && tCont, 'tokens de prueba');
 
   // ================================================================== autenticación y roles
@@ -122,7 +122,7 @@ try {
 
   // ================================================================== usuarios
   console.log('Usuarios');
-  const email = `api-${sufijo}@mostrador.test`;
+  const email = `api-${sufijo}@facturador.test`;
   let idNuevo;
   {
     const base = { email, nombre: 'Prueba API', rol: 'cajero', clave: 'clave-larga-1' };
@@ -139,7 +139,7 @@ try {
     const lista = await api('/api/usuarios', { token: tProp });
     const f = lista.json.usuarios.find((u) => u.id === idNuevo);
     assert.equal(f.email, email); assert.equal(f.rol, 'cajero'); assert.equal(f.activo, true);
-    assert.ok(lista.json.usuarios.find((u) => u.es_usted)?.email === 'propietario@mostrador.test');
+    assert.ok(lista.json.usuarios.find((u) => u.es_usted)?.email === 'propietario@facturador.test');
     ok('lista con correo, nombre, rol, activo y último ingreso');
 
     const tNuevo = await ingresar(email, 'clave-larga-1');
@@ -171,7 +171,7 @@ try {
     assert.equal((await db.query('select rol, activo from perfiles where id = $1', [yo])).rows[0].rol, 'propietario');
     ok('no puede desactivarse ni quitarse el rol a sí mismo (único propietario sigue activo)');
     // con dos propietarios: el segundo puede dejar al primero, pero luego queda uno solo y ese no puede caer
-    const e2 = `api2-${sufijo}@mostrador.test`;
+    const e2 = `api2-${sufijo}@facturador.test`;
     const c2 = await api('/api/usuarios', { metodo: 'POST', token: tProp, cuerpo: { email: e2, nombre: 'Segundo dueño', rol: 'propietario', clave: 'clave-larga-1' } });
     assert.equal(c2.status, 201); creados.push(c2.json.id);
     const t2 = await ingresar(e2, 'clave-larga-1');
@@ -183,13 +183,13 @@ try {
     const ultimo = await api('/api/usuarios', { metodo: 'PATCH', token: t2, cuerpo: { id: c2.json.id, rol: 'cajero' } });
     assert.equal(ultimo.status, 409);
     assert.equal((await api('/api/usuarios', { metodo: 'PATCH', token: t2, cuerpo: { id: yo, activo: true } })).status, 200);
-    assert.ok(await ingresar('propietario@mostrador.test'), 'el propietario original vuelve a ingresar');
+    assert.ok(await ingresar('propietario@facturador.test'), 'el propietario original vuelve a ingresar');
     ok('último propietario activo no puede caer; el original se restituye');
   }
 
   // ================================================================== firma
   console.log('Firma electrónica');
-  const tProp2 = await ingresar('propietario@mostrador.test'); // sesión nueva tras reactivar
+  const tProp2 = await ingresar('propietario@facturador.test'); // sesión nueva tras reactivar
   const CLAVE_P12 = 'Clave$Secreta-9';
   const p12 = crearP12({ clave: CLAVE_P12 });
   await api('/api/sri/firma', { metodo: 'DELETE', token: tProp2 });
@@ -270,7 +270,7 @@ try {
     assert.equal(xml2, xml1, 'se reenvía el MISMO XML firmado');
     ok(`SRI inalcanzable (${ms} ms): pendiente "${r.json.mensaje.slice(0, 60)}…", clave estable, mismo XML`);
     // validación con las herramientas de la librería: XSD con firma y firma XAdES con xml-crypto
-    const dir = mkdtempSync(join(tmpdir(), 'mostrador-xml-'));
+    const dir = mkdtempSync(join(tmpdir(), 'facturador-xml-'));
     writeFileSync(join(dir, 'f.xml'), xml1);
     const xsd = RAIZ + 'tests/unit/fixtures/sri/xsd/factura_V1.1.0.xsd';
     try {

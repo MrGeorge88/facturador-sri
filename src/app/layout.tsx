@@ -12,11 +12,11 @@ const cuerpo = Barlow({
 });
 
 export const metadata: Metadata = {
-  title: { default: 'Mostrador · Punto de venta', template: '%s · Mostrador' },
+  title: { default: 'Facturador SRI · Punto de venta', template: '%s · Facturador SRI' },
   description: 'Punto de venta, inventario y facturación para pequeños negocios en Ecuador.',
-  applicationName: 'Mostrador',
+  applicationName: 'Facturador SRI',
   icons: { icon: '/favicon.svg', apple: '/icons/apple-touch-icon.png' },
-  appleWebApp: { capable: true, title: 'Mostrador', statusBarStyle: 'default' },
+  appleWebApp: { capable: true, title: 'Facturador SRI', statusBarStyle: 'default' },
   formatDetection: { telephone: false },
 };
 

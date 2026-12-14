@@ -26,16 +26,16 @@ Claves en `dev/claves.env` (se generan una vez): `NEXT_PUBLIC_SUPABASE_URL`,
 `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SRI_FIRMA_SECRETO`.
 Para Next.js: `cp dev/claves.env .env.local`.
 
-## Usuarios de prueba (clave `mostrador1234`)
+## Usuarios de prueba (clave `facturador1234`)
 
 | Correo | Rol |
 |---|---|
-| propietario@mostrador.test | propietario |
-| cajero@mostrador.test | cajero |
-| contadora@mostrador.test | contadora |
+| propietario@facturador.test | propietario |
+| cajero@facturador.test | cajero |
+| contadora@facturador.test | contadora |
 
 Semilla (`dev/sembrar.mjs`, por las mismas RPC que producción; como `instalar.sql`, fija antes
-`config.propietario_email` = propietario@mostrador.test, el único que puede reclamar el sistema): configuración del negocio
+`config.propietario_email` = propietario@facturador.test, el único que puede reclamar el sistema): configuración del negocio
 de ejemplo, 40 artículos con costos (dos por `CM`, uno en oferta, varios con stock 0, uno con
 IVA 0, uno con costo estimado), 15 clientes, 3 proveedores. `descuento_max_cajero = 5`.
 

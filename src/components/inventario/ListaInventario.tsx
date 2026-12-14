@@ -14,7 +14,7 @@ import {
 } from './util';
 
 const TAM_PAGINA = 60;
-const CLAVE = 'mostrador:inventario:filtros';
+const CLAVE = 'facturador:inventario:filtros';
 
 function leerGuardado(): { q: string; filtro: Filtro; categoria: string } {
   try {

@@ -24,7 +24,7 @@ const paso = (t) => console.log('•', t);
 async function token(rol) {
   const r = await fetch(`${API}/auth/v1/token?grant_type=password`, {
     method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' },
-    body: JSON.stringify({ email: `${rol}@mostrador.test`, password: 'mostrador1234' }),
+    body: JSON.stringify({ email: `${rol}@facturador.test`, password: 'facturador1234' }),
   });
   const j = await r.json(); assert.ok(j.access_token, `login REST ${rol}`); return j.access_token;
 }
@@ -177,8 +177,8 @@ async function sesion(rol, ancho = 1366, alto = 768) {
   pag.on('pageerror', (e) => errores.push(`${rol} pageerror: ${e.message}`));
   pag.on('console', (m) => { if (m.type() === 'error') errores.push(`${rol} console: ${m.text()}`); });
   await pag.goto(base + '/login');
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`);
-  await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`);
+  await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20000 });
   return { ctx, pag };

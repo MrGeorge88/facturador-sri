@@ -1,10 +1,10 @@
 # Importar datos (desde Kohinor o desde una hoja de Excel)
 
-Guía para quien ayuda al dueño a cargar sus productos, clientes, proveedores y compras en Mostrador.
+Guía para quien ayuda al dueño a cargar sus productos, clientes, proveedores y compras en Facturador SRI.
 Hay dos caminos, en la misma pantalla (**Ajustes → Importar datos**):
 
 - **«Importar desde Kohinor (si vienes de ese sistema)»**: el dueño sube en el navegador los reportes
-  de Excel que exporta Kohinor; Mostrador los reconoce, corrige los problemas conocidos de los datos
+  de Excel que exporta Kohinor; Facturador SRI los reconoce, corrige los problemas conocidos de los datos
   y los carga (secciones 1 a 5 y 7).
 - **Hoja libre**: cualquier hoja de Excel con una columna de código y columnas con nombre
   (sección 6). Sirve si el negocio viene de otro sistema o lleva su inventario en Excel.
@@ -56,7 +56,7 @@ como "nuevo".
 ## 3. Lista del día del cambio
 
 1. **Cerrar el día en Kohinor**: que no quede ninguna venta, compra ni ajuste pendiente. Anotar el
-   último número de factura de Kohinor (solo hace falta si Mostrador va a seguir con el mismo
+   último número de factura de Kohinor (solo hace falta si Facturador SRI va a seguir con el mismo
    punto de emisión; ver `docs/PUESTA-EN-MARCHA.md` §7).
 2. **Exportar estos 8 reportes**, con fecha final = hoy, y guardar la carpeta del día:
    1. RESUMEN DE EXISTENCIAS (`HASTA:` hoy) — **obligatorio**: es el stock real.
@@ -74,7 +74,7 @@ como "nuevo".
 5. **Aplicar.** El sistema envía los datos en tandas de hasta 1.000 filas. Cada cambio queda
    registrado (quién, cuándo, valor antes y después); un cambio de stock queda como movimiento
    `carga` en el kardex.
-6. **Desde ese momento se vende solo en Mostrador.** Kohinor queda de consulta; si se vuelve a
+6. **Desde ese momento se vende solo en Facturador SRI.** Kohinor queda de consulta; si se vuelve a
    vender allí, el stock del sistema nuevo deja de ser el real.
 
 > Si en el paso 5 algo no cuadra: no se borra nada (los datos del sistema nuevo no se eliminan nunca).
@@ -202,7 +202,7 @@ ignoradas. Un número mal escrito ("abc") se ignora y se avisa con su fila.
 ## 7. Qué más conviene exportar de Kohinor
 
 - **ARTICULOS con la columna Observaciones** (aplicación / vehículos): es el dato que más valor
-  agrega al buscar en el mostrador y hoy no está en ninguna exportación.
+  agrega al buscar en el facturador y hoy no está en ninguna exportación.
 - **Un reporte de compras de años anteriores**: con más historial los costos atípicos se
   detectan mejor y los productos que hoy quedan "estimados" tendrían una compra real.
 - **Ubicación / bodega** de cada artículo, si Kohinor la maneja.

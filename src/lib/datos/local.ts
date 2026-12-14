@@ -11,7 +11,7 @@ import { aErrorNegocio, mensajeDe } from './errores';
 import { compararCursor, desdeConSolape, filtrarCambiados, type Cursor } from './solape';
 import type { Cliente, Producto, ProductoCosto, Rol } from '../tipos';
 
-const NOMBRE_DB = 'mostrador-local';
+const NOMBRE_DB = 'facturador-local';
 const VERSION_DB = 1;
 const PAGINA = 1000;
 
@@ -147,7 +147,7 @@ export async function limpiarLocal(): Promise<void> {
   try {
     for (let i = localStorage.length - 1; i >= 0; i--) {
       const k = localStorage.key(i);
-      if (k && k.startsWith('mostrador:conteo:')) localStorage.removeItem(k);
+      if (k && k.startsWith('facturador:conteo:')) localStorage.removeItem(k);
     }
   } catch { /* sin almacenamiento */ }
   contexto = null;

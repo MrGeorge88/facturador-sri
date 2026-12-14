@@ -11,7 +11,7 @@ mkdirSync(capt, { recursive: true });
 const env = Object.fromEntries(readFileSync(new URL('../../dev/claves.env', import.meta.url), 'utf8').split('\n').filter((l) => l.includes('=') && !l.startsWith('#')).map((l) => [l.split('=')[0], l.slice(l.indexOf('=') + 1)]));
 const API = env.NEXT_PUBLIC_SUPABASE_URL, ANON = env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 async function token(rol) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email: `${rol}@mostrador.test`, password: 'mostrador1234' }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email: `${rol}@facturador.test`, password: 'facturador1234' }) });
   return (await r.json()).access_token;
 }
 const H = (t) => ({ apikey: ANON, authorization: `Bearer ${t}`, 'content-type': 'application/json' });
@@ -48,14 +48,14 @@ async function sesion(rol, ancho = 1366, alto = 768, ruta = '/precios') {
   pag.on('pageerror', (e) => errores.push(`[${rol}] ${e.message}`));
   pag.on('console', (m) => { const t = m.text(); if (m.type() === 'error' && !/Failed to load resource|font|OTS/.test(t)) errores.push(`[${rol}] ${t}`); });
   await pag.goto(`${base}/precios`); await pag.waitForURL(/login/);
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`); await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`); await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.locator('nav a').first().waitFor({ state: 'attached', timeout: 20000 });
-  await pag.waitForFunction(() => document.body.innerText.includes('Catálogo al día') || window.__mostrador?.buscarProductos?.('a')?.length > 0, null, { timeout: 60000 });
+  await pag.waitForFunction(() => document.body.innerText.includes('Catálogo al día') || window.__facturador?.buscarProductos?.('a')?.length > 0, null, { timeout: 60000 });
   if (ruta !== '/precios') await pag.goto(`${base}${ruta}`);
   return { ctx, pag };
 }
-const enCatalogo = (pag, cods) => pag.waitForFunction((cs) => cs.every((c) => window.__mostrador?.buscarProductos(c)?.length), cods, { timeout: 30000 });
+const enCatalogo = (pag, cods) => pag.waitForFunction((cs) => cs.every((c) => window.__facturador?.buscarProductos(c)?.length), cods, { timeout: 30000 });
 const seccion = (pag, n) => pag.getByRole('radio', { name: new RegExp(n) }).click();
 async function hasta(pag, loc, masNombre) {
   for (let i = 0; i < 30 && !(await loc.count()); i++) { const b = pag.getByRole('button', { name: masNombre }).first(); if (!(await b.count())) break; await b.click(); }
@@ -98,7 +98,7 @@ await pag.getByTestId('btn-usar-precio').click();
 await pag.waitForFunction(async ([id, a, k, h]) => { const r = await fetch(`${a}/rest/v1/productos?id=eq.${id}&select=precio`, { headers: h }); const j = await r.json(); return Math.round(Number(j[0].precio) * 115) / 100 === 17.75; }, [idCalc, API, 0, H(T)], { timeout: 10000 });
 const pc = await prod(T, idCalc);
 assert.equal(Math.round(Number(pc.precio) * 115) / 100, 17.75);
-await pag.waitForFunction(([c]) => { const p = window.__mostrador.buscarProductos(c)[0]; return p && Math.round(Number(p.precio) * 115) / 100 === 17.75; }, [cCalc], { timeout: 15000 });
+await pag.waitForFunction(([c]) => { const p = window.__facturador.buscarProductos(c)[0]; return p && Math.round(Number(p.precio) * 115) / 100 === 17.75; }, [cCalc], { timeout: 15000 });
 ok(`"Usar este precio": API ${pc.precio} sin IVA = 17.75 con IVA, y catálogo local sincronizado`);
 // Desde el buscador
 await pag.goto(`${base}/precios`);

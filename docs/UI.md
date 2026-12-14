@@ -291,9 +291,9 @@ formatearIdentificacion("1234567890") → "123456789-0"    limpiarIdentificacion
 
 ## 5. Revisión visual y pruebas
 
-- Usuarios de la pila local (`dev/`): `propietario@mostrador.test`, `cajero@mostrador.test`,
-  `contadora@mostrador.test`, clave `mostrador1234`.
+- Usuarios de la pila local (`dev/`): `propietario@facturador.test`, `cajero@facturador.test`,
+  `contadora@facturador.test`, clave `facturador1234`.
 - `/kit` muestra todos los componentes (sin sesión). Úselo para revisar escritorio y teléfono.
 - `node tests/e2e/shell.mjs` (con `dev/LISTO` y la app en el puerto 3100) prueba login por rol, menú, ruta prohibida, sincronización, búsqueda y cierre de sesión.
   `npm run test:e2e` corre todos los E2E en orden (ver CLAUDE.md). El navegador de prueba corre con la seguridad web normal (CORS incluido).
-- En la consola del navegador, `window.__mostrador.buscarProductos('texto')` consulta el índice local.
+- En la consola del navegador, `window.__facturador.buscarProductos('texto')` consulta el índice local.

@@ -13,7 +13,7 @@ import { DialogoCobro } from './DialogoCobro';
 import { CuerpoVenta, PieVenta } from './PanelVenta';
 import { LIMITE_CONSUMIDOR_FINAL, type SelectorClienteApi } from './SelectorCliente';
 
-const CLAVE_BORRADOR = 'mostrador-venta-borrador';
+const CLAVE_BORRADOR = 'facturador-venta-borrador';
 
 /** `idem`: clave de idempotencia del intento de venta; solo cambia con «Nueva venta». */
 interface Borrador { u: string; lineas: LineaVenta[]; cliente: ClienteSel | null; cf: boolean; idem?: string }

@@ -18,7 +18,7 @@ const sb = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.NEXT_PUBLIC_SUPABASE_A
 const anon = await sb.from('productos').select('id').limit(1);
 if (!anon.error && anon.data.length) fallar('anon puede leer productos');
 
-const login = await sb.auth.signInWithPassword({ email: 'propietario@mostrador.test', password: 'mostrador1234' });
+const login = await sb.auth.signInWithPassword({ email: 'propietario@facturador.test', password: 'facturador1234' });
 if (login.error) fallar(`login: ${login.error.message}`);
 const perfil = await sb.rpc('mi_perfil');
 if (perfil.error || perfil.data?.rol !== 'propietario') fallar(`mi_perfil: ${perfil.error?.message || JSON.stringify(perfil.data)}`);

@@ -1,7 +1,7 @@
 import { cx } from './cx';
 
 /**
- * Logo genérico de Mostrador: un mostrador estilizado y la palabra MOSTRADOR.
+ * Logo genérico de Facturador SRI: un mostrador estilizado y el nombre del sistema.
  * El nombre del negocio sale de Ajustes > Negocio y va en tickets y facturas, no aquí.
  * `compacto` lo reduce para encabezados. Para usar el logo propio del negocio, cambie este archivo.
  */
@@ -10,7 +10,7 @@ export function Logo({ compacto = false, altura, className }: { compacto?: boole
   return (
     <span
       role="img"
-      aria-label="Mostrador"
+      aria-label="Facturador SRI"
       className={cx('inline-flex items-center select-none', className)}
       style={{ gap: h * 0.18 }}
     >
@@ -22,10 +22,10 @@ export function Logo({ compacto = false, altura, className }: { compacto?: boole
         <rect x="26" y="18" width="8" height="3" fill="#fff" />
       </svg>
       <span
-        className="font-display font-extrabold uppercase text-tinta"
-        style={{ fontSize: h * 0.42, lineHeight: 1, letterSpacing: '0.06em' }}
+        className="font-display font-extrabold text-tinta"
+        style={{ fontSize: h * 0.4, lineHeight: 1, letterSpacing: '0.01em' }}
       >
-        Mostrador
+        Facturador <span className="text-marca">SRI</span>
       </span>
     </span>
   );

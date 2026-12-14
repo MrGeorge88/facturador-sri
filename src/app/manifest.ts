@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Mostrador · Punto de venta',
-    short_name: 'Mostrador',
+    name: 'Facturador SRI · Punto de venta',
+    short_name: 'Facturador',
     description: 'Punto de venta, inventario y facturación.',
     start_url: '/',
     scope: '/',

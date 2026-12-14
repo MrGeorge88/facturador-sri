@@ -19,7 +19,7 @@ const paso = (m) => console.log('·', m);
 
 // ---------------------------------------------------------------- REST
 async function token(email) {
-  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'mostrador1234' }) });
+  const r = await fetch(`${API}/auth/v1/token?grant_type=password`, { method: 'POST', headers: { apikey: ANON, 'content-type': 'application/json' }, body: JSON.stringify({ email, password: 'facturador1234' }) });
   const j = await r.json(); assert.ok(j.access_token, `login REST de ${email}`); return j.access_token;
 }
 async function rest(path, tk, init = {}) {
@@ -41,7 +41,7 @@ async function sesion(rol, viewport) {
   pag.on('pageerror', (e) => errores.push(`[${rol}] pageerror: ${e.message}`));
   pag.on('console', (m) => { if (m.type() === 'error' && !pag.__ignorarRed) errores.push(`[${rol}] console: ${m.text()}`); });
   await pag.goto(base + '/login'); await pag.getByLabel('Correo').waitFor({ timeout: 60000 });
-  await pag.getByLabel('Correo').fill(`${rol}@mostrador.test`); await pag.locator('#clave').fill('mostrador1234');
+  await pag.getByLabel('Correo').fill(`${rol}@facturador.test`); await pag.locator('#clave').fill('facturador1234');
   await pag.getByRole('button', { name: 'Ingresar' }).click();
   await pag.waitForURL((u) => !u.pathname.startsWith('/login'), { timeout: 20000 });
   await pag.setViewportSize({ width: 1366, height: 768 }); // el indicador de sincronización solo se ve en pantalla ancha
@@ -68,7 +68,7 @@ async function creaProducto(pag, { codigo, nombre, ubicacion, categoria, pvp, st
   await pag.getByRole('heading', { name: codigo }).waitFor();
 }
 
-const TK = { prop: await token('propietario@mostrador.test'), caj: await token('cajero@mostrador.test') };
+const TK = { prop: await token('propietario@facturador.test'), caj: await token('cajero@facturador.test') };
 
 // ================================================================ PROPIETARIO · lista
 const dueno = await sesion('propietario', { width: 1366, height: 768 });
@@ -206,7 +206,7 @@ await pc.getByText('Ajuste de stock').first().waitFor();
 await sinCostos(pc, 'kardex');
 await pc.screenshot({ path: `${capt}inventario-detalle-390.png`, fullPage: true });
 paso('cajero: sin costos ni botones de edición');
-const costosIDB = await pc.evaluate(() => new Promise((res) => { const r = indexedDB.open('mostrador-local'); r.onsuccess = () => { const db = r.result; if (!db.objectStoreNames.contains('costos')) return res(0); const q = db.transaction('costos').objectStore('costos').count(); q.onsuccess = () => res(q.result); }; r.onerror = () => res(-1); }));
+const costosIDB = await pc.evaluate(() => new Promise((res) => { const r = indexedDB.open('facturador-local'); r.onsuccess = () => { const db = r.result; if (!db.objectStoreNames.contains('costos')) return res(0); const q = db.transaction('costos').objectStore('costos').count(); q.onsuccess = () => res(q.result); }; r.onerror = () => res(-1); }));
 assert.equal(costosIDB, 0, 'el cajero no baja costos');
 
 // ================================================================ CONTEO · el propietario abre uno a ciegas

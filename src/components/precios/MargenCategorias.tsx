@@ -155,7 +155,7 @@ export function MargenCategorias({ filas, margenes, periodoTexto }: { filas: Fil
               {confirmando ? (
                 <Confirmacion
                   verbo={`Aplicar a ${elegidos.length} artículos`} titulo="¿Cambiar estos precios?" cargando={aplicando} onConfirmar={aplicar} onCancelar={() => setConfirmando(false)}
-                  mensaje={<>Se cambiará el precio de venta de <b>{elegidos.length}</b> {elegidos.length === 1 ? 'artículo' : 'artículos'}. Desde ese momento el mostrador cobra el precio nuevo.</>}
+                  mensaje={<>Se cambiará el precio de venta de <b>{elegidos.length}</b> {elegidos.length === 1 ? 'artículo' : 'artículos'}. Desde ese momento el facturador cobra el precio nuevo.</>}
                 />
               ) : (
                 <Boton tamano="xl" disabled={elegidos.length === 0} onClick={() => setConfirmando(true)} data-testid="btn-aplicar-plan">Aplicar a {elegidos.length} {elegidos.length === 1 ? 'artículo' : 'artículos'}</Boton>

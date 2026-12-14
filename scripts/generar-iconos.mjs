@@ -13,7 +13,7 @@ const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const salida = join(raiz, 'public', 'icons');
 mkdirSync(salida, { recursive: true });
 
-// Mostrador blanco sobre rojo. `margen` = fracción del lado que se deja libre alrededor (maskable necesita ~20%).
+// Ícono blanco sobre rojo. `margen` = fracción del lado que se deja libre alrededor (maskable necesita ~20%).
 const svg = (lado, margen, redondeo) => {
   const util = lado * (1 - 2 * margen);
   const e = util / 64;
