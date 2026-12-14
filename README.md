@@ -79,6 +79,9 @@ primeras facturas se hacen en el ambiente de **pruebas** del SRI.
 Guía completa, con lo que verá en cada pantalla y qué hacer si algo falla:
 **[`docs/INSTALACION-FACIL.md`](docs/INSTALACION-FACIL.md)**.
 
+**¿Usa ChatGPT, Claude, Gemini o Grok?** Su IA lo puede guiar paso a paso: copie el texto de
+**[`docs/INSTALAR-CON-IA.md`](docs/INSTALAR-CON-IA.md)** y péguelo en una conversación nueva.
+
 ---
 
 ## Para el técnico: cómo instalarlo
