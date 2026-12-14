@@ -9,6 +9,10 @@ Vercel tiene una condición de uso que importa para un negocio.
 Siga los pasos en orden. Cada paso dice qué debe ver al terminar; si no lo ve, vaya a
 **«Si algo falla»**.
 
+> **¿Sin técnico?** Hay una vía más corta, con un botón de Vercel que crea la base de Supabase y pone
+> las variables solo: [`docs/INSTALACION-FACIL.md`](INSTALACION-FACIL.md). Reemplaza los pasos 1 a 6
+> de esta guía (el paso 2, cerrar los registros, se hace al final). Esta guía es la vía manual.
+
 **Necesita**
 
 - La cuenta de Google (o el correo) **del dueño del negocio**: las cuentas de Supabase y Vercel
@@ -122,8 +126,10 @@ en un conteo a ciegas, y filtra ella misma por usuario activo. Los demás avisos
 | `service_role` `secret` (pulse *Reveal*) | *Project API keys* | `SUPABASE_SERVICE_ROLE_KEY` |
 
 La `service_role` es la llave maestra de la base: va **solo** en Vercel, nunca en un mensaje, un
-correo ni el repositorio. Si su panel muestra las claves nuevas (*publishable* / *secret*), use las
-*legacy* `anon` y `service_role` (pestaña *Legacy API keys*): la app usa ese formato.
+correo ni el repositorio. Si su panel muestra las claves nuevas (*publishable* `sb_publishable_…` /
+*secret* `sb_secret_…`), también sirven: póngalas como `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` y
+`SUPABASE_SECRET_KEY` en lugar de las dos de arriba. Si existen las dos formas, la app usa la *legacy*
+(el orden está en `src/lib/servidor/entorno.ts`).
 
 ## 5. Publicar en Vercel
 
@@ -149,11 +155,18 @@ correo ni el repositorio. Si su panel muestra las claves nuevas (*publishable* /
    **Guárdelo** junto a la clave de la base: con él se cifra la firma electrónica guardada. Si se
    pierde o se cambia, hay que volver a subir el `.p12` en Ajustes (nada más se pierde).
 
+   Si no pone `SRI_FIRMA_SECRETO`, la clave se deriva sola (siempre la misma) de `SUPABASE_JWT_SECRET`
+   o, si esa no existe, de la llave de servicio. Es lo que usa la instalación fácil. La consecuencia es
+   la misma: si se cambia (rota) esa variable, o si después agrega `SRI_FIRMA_SECRETO`, hay que volver
+   a subir el `.p12`.
+
    No agregue `SRI_URL_RECEPCION` ni `SRI_URL_AUTORIZACION`: son solo para pruebas automáticas.
 4. **Deploy**. Al terminar, abra la dirección que le dé Vercel (por ejemplo
    `https://facturador-sri-xxxx.vercel.app`).
 5. Compruebe: abra `https://SU-DIRECCION/api/salud`. Debe decir `"ok":true` y las cuatro variables en
-   `true`; `SRI_URL_RECEPCION` y `SRI_URL_AUTORIZACION` en `false`.
+   `true`; `SRI_URL_RECEPCION` y `SRI_URL_AUTORIZACION` en `false`. `SRI_FIRMA_CLAVE_DESDE` dice de qué
+   variable sale la clave de la firma (nunca su valor). Cada campo está en `true` también si existe su
+   equivalente con el nombre nuevo de Supabase.
 
 Si cambia una variable después, en Vercel hay que hacer **Redeploy** (Deployments → ⋯ → Redeploy).
 
@@ -270,7 +283,7 @@ numeración sin saltos en comprobantes electrónicos, pero conviene que la conta
 | «Su usuario aún no tiene acceso» | Usuario de Supabase sin perfil | El propietario lo crea desde Ajustes → Usuarios (no desde Supabase) |
 | «Este correo no es el que se indicó al instalarlo» | Ingresó con otro correo en el primer uso | Ingrese con el correo del paso 3; si se equivocó de correo, en SQL Editor: `update public.config set propietario_email = 'correo@correcto.com';` |
 | Las facturas quedan «Pendiente» con «Falta cargar la firma» | No hay `.p12` | Ajustes → Facturación → subir la firma |
-| «No se pudo descifrar la firma» | Cambió `SRI_FIRMA_SECRETO` | Vuelva a subir el `.p12` |
+| «No se pudo descifrar la firma» | Cambió `SRI_FIRMA_SECRETO` (o la variable de la que se deriva, ver paso 5) | Vuelva a subir el `.p12` |
 | «No hay conexión con el SRI» | El SRI no responde | Reintentar desde Ventas más tarde; la venta ya está guardada |
 | «Pudo llegar al SRI… Consultar en el SRI» | Se cortó la red después de enviar | En la venta: **Consultar en el SRI**, luego anular o reenviar |
 | 39, 35, 43, 52 del SRI | Firma, estructura, clave repetida, redondeo | `src/lib/sri/README.md` |

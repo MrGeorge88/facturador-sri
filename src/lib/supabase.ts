@@ -1,16 +1,17 @@
 // Cliente de Supabase para el navegador. Se crea al primer uso (no al importar),
 // así `next build` no falla si faltan las variables al prerenderizar.
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
+import { clavePublicaSupabase, urlSupabase } from './entorno';
 
 let cliente: SupabaseClient | null = null;
 
 export function obtenerSupabase(): SupabaseClient {
   if (cliente) return cliente;
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const clave = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = urlSupabase();
+  const clave = clavePublicaSupabase();
   if (!url || !clave) {
     throw new Error(
-      'Falta configurar NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY (ver .env.example).',
+      'Falta configurar NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY o NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (ver .env.example).',
     );
   }
   cliente = createClient(url, clave, {

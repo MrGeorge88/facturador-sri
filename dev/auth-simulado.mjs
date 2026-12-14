@@ -16,7 +16,8 @@ const PUERTO = Number(process.env.PUERTO_GATEWAY || 54321);
 const PGRST = { host: '127.0.0.1', port: Number(process.env.PUERTO_POSTGREST || 54323) };
 const pool = new pg.Pool({
   host: '127.0.0.1', port: Number(process.env.PUERTO_PG || 54322),
-  user: 'postgres', database: 'postgres', max: 5,
+  // BD_GATEWAY: otra base del mismo Postgres (lo usan las pruebas de la instalación fácil).
+  user: 'postgres', database: process.env.BD_GATEWAY || 'postgres', max: 5,
 });
 const DURACION = 3600;
 

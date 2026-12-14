@@ -47,7 +47,8 @@ Está pensado para personas que no son técnicas: letra grande, botones grandes 
 1. Su RUC y su clave del SRI en Línea.
 2. Su firma electrónica en archivo (.p12) y su clave.
 3. Un correo de Gmail (para las cuentas gratuitas y los respaldos).
-4. Una persona que sepa de computadoras para la instalación, una sola vez.
+4. Para instalarlo: la [Instalación fácil](#instalación-fácil-gratis-sin-saber-programar) (la hace usted
+   mismo) o una persona que sepa de computadoras, una sola vez.
 
 ### Importante
 
@@ -60,9 +61,30 @@ Está pensado para personas que no son técnicas: letra grande, botones grandes 
 
 ---
 
+## Instalación fácil (gratis, sin saber programar)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FMrGeorge88%2Ffacturador-sri&project-name=facturador-sri&repository-name=facturador-sri&env=CLAVE_INSTALACION&envDescription=Inventa%20una%20palabra%20o%20frase%20secreta.%20La%20vas%20a%20escribir%20una%20sola%20vez%20para%20instalar%20el%20sistema.&envLink=https%3A%2F%2Fgithub.com%2FMrGeorge88%2Ffacturador-sri%2Fblob%2Fmain%2Fdocs%2FINSTALACION-FACIL.md&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22supabase%22%2C%22productSlug%22%3A%22supabase%22%7D%5D)
+
+1. Pulse el botón **Deploy**. Necesita una cuenta de GitHub (gratis).
+2. Vercel le pide entrar, conectar GitHub y crear la base de datos de **Supabase**: siga sus pasos y
+   elija lo gratuito.
+3. Invente una **clave de instalación** (una frase secreta) y anótela. Pulse **Deploy** y espere.
+4. Abra la dirección que le da Vercel. En **«Instalar el sistema»** escriba esa clave, el correo y el
+   nombre del dueño y una contraseña. Pulse **Instalar**.
+5. Listo: ingrese con ese correo y contraseña. Usted es el propietario.
+
+Antes de empezar, sepa que el plan gratuito de Vercel es para uso no comercial
+([detalles y alternativas](docs/PUESTA-EN-MARCHA.md#lo-que-limitan-los-planes-gratuitos)) y que las
+primeras facturas se hacen en el ambiente de **pruebas** del SRI.
+Guía completa, con lo que verá en cada pantalla y qué hacer si algo falla:
+**[`docs/INSTALACION-FACIL.md`](docs/INSTALACION-FACIL.md)**.
+
+---
+
 ## Para el técnico: cómo instalarlo
 
-Toda la instalación está en **[`docs/PUESTA-EN-MARCHA.md`](docs/PUESTA-EN-MARCHA.md)**, paso a paso:
+La vía manual está en **[`docs/PUESTA-EN-MARCHA.md`](docs/PUESTA-EN-MARCHA.md)**, paso a paso (la vía con el
+botón es [`docs/INSTALACION-FACIL.md`](docs/INSTALACION-FACIL.md)):
 
 1. Crear el proyecto en Supabase y cerrar los registros públicos.
 2. Correr `supabase/instalar.sql` en el SQL Editor, con el correo del dueño.
@@ -79,7 +101,8 @@ Toda la instalación está en **[`docs/PUESTA-EN-MARCHA.md`](docs/PUESTA-EN-MARC
 
 | Archivo | Para qué |
 |---|---|
-| [`docs/PUESTA-EN-MARCHA.md`](docs/PUESTA-EN-MARCHA.md) | Despliegue real, revisiones y límites conocidos |
+| [`docs/INSTALACION-FACIL.md`](docs/INSTALACION-FACIL.md) | Instalación con el botón de Vercel, para el dueño |
+| [`docs/PUESTA-EN-MARCHA.md`](docs/PUESTA-EN-MARCHA.md) | Despliegue manual, revisiones y límites conocidos |
 | [`docs/ESPEC.md`](docs/ESPEC.md) | El contrato: roles, tablas, funciones y reglas del SRI |
 | [`docs/UI.md`](docs/UI.md) | Kit de interfaz y capa de datos |
 | [`docs/IMPORTACION.md`](docs/IMPORTACION.md) | Importar desde Excel o Kohinor |
@@ -106,6 +129,7 @@ computadora; nunca las use en un servidor real.
 | `npm run typecheck` | Revisa los tipos |
 | `npm run test:unit` | Pruebas de librerías: precios, búsqueda, SRI, importación, CSV |
 | `npm run test:db` | Pruebas de las funciones SQL |
+| `npm run test:instalar` | Prueba la instalación fácil (`/api/instalar`) sobre una base vacía |
 | `npm run build` | Compila para producción |
 | `npm run test:e2e` | Pruebas de punta a punta sobre el build (reinicia la base local) |
 | `node scripts/armar-instalar.mjs` | Regenera `supabase/instalar.sql` desde las migraciones |
@@ -119,7 +143,8 @@ Abra la dirección en Chrome o Safari y use *Añadir a pantalla de inicio*.
 ## Seguridad
 
 - La firma .p12 se guarda cifrada (AES-256-GCM) con la clave `SRI_FIRMA_SECRETO`, que solo vive en el
-  servidor. Nunca suba un .p12, una clave ni un archivo `.env` a este repositorio.
+  servidor. Si no existe (instalación fácil), la clave se deriva de `SUPABASE_JWT_SECRET`, que también
+  vive solo en el servidor. Nunca suba un .p12, una clave ni un archivo `.env` a este repositorio.
 - Si encuentra una falla de seguridad, no abra un issue público: escriba por mentoria.build.
 
 ## Licencia

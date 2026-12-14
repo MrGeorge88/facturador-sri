@@ -11,6 +11,9 @@ Ecuador. Next.js 14 + Supabase. Código abierto (AGPL-3.0), creado por mentoria.
 - `src/lib/sri/README.md` — facturación electrónica: qué está verificado y qué no.
 - `dev/README.md` — pila local sin Docker.
 - `docs/PUESTA-EN-MARCHA.md` — despliegue real (Supabase + Vercel), checklist del SRI y límites conocidos.
+- `docs/INSTALACION-FACIL.md` — botón Deploy de Vercel + asistente `/instalar` (`/api/instalar`,
+  `src/lib/servidor/instalacion.ts`). Las variables de entorno se leen SOLO por `src/lib/entorno.ts` y
+  `src/lib/servidor/entorno.ts` (nombres manuales e integración de Vercel).
 
 ## Reglas
 - **La base manda.** Toda escritura de negocio pasa por una RPC de `src/lib/datos/rpc.ts`.
@@ -36,6 +39,7 @@ npm run dev               # app (copia dev/claves.env a .env.local)
 npm run typecheck
 npm run test:unit         # librerías (precios, búsqueda, SRI, Kohinor)
 npm run test:db           # reglas de la base
+npm run test:instalar     # /api/instalar sobre una base vacía (base facturador_instalar + auth en :54341)
 npm run build:sin-red     # build sin acceso a Google Fonts (solo en entornos sin internet)
 npm run test:e2e          # TODOS los E2E en orden sobre el build de producción (ver abajo)
 node scripts/armar-instalar.mjs   # regenera supabase/instalar.sql (una prueba unitaria lo exige al día)

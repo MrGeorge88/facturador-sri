@@ -45,7 +45,7 @@ IVA 0, uno con costo estimado), 15 clientes, 3 proveedores. `descuento_max_cajer
   esquema `auth` (`users`, `uid()`, `role()`, `jwt()`), `pgcrypto` en `extensions` y los
   privilegios por defecto de Supabase. Se aplica ANTES de `supabase/migrations/*.sql`.
   Las migraciones no crean nada de esto (en Supabase ya existe).
-- `auth-simulado.mjs`: puerta + endpoints de GoTrue que usa supabase-js v2
+- `auth-simulado.mjs` (base: `BD_GATEWAY`, por defecto `postgres`): puerta + endpoints de GoTrue que usa supabase-js v2
   (`token?grant_type=password|refresh_token`, `user`, `logout`, `admin/users` CRUD con
   `ban_duration`). Los admin exigen JWT con `role: service_role`.
 - Registro de migraciones aplicadas: `supabase_migrations.schema_migrations`.

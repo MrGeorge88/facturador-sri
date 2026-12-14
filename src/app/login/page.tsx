@@ -33,6 +33,18 @@ export default function Login() {
     router.replace(estadoPerfil === 'ok' ? destino : '/');
   }, [cargando, usuario, rol, estadoPerfil, router]);
 
+  // Sistema recién publicado con la instalación fácil y todavía sin instalar: al asistente.
+  useEffect(() => {
+    let vivo = true;
+    fetch('/api/instalar', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { activada?: boolean; estado?: string } | null) => {
+        if (vivo && j?.activada && (j.estado === 'sin_instalar' || j.estado === 'falta_dueno')) router.replace('/instalar');
+      })
+      .catch(() => { /* sin red: se queda en el ingreso */ });
+    return () => { vivo = false; };
+  }, [router]);
+
   const entrar = async (e: FormEvent) => {
     e.preventDefault();
     setError(null);
