@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light; /* tema claro a propósito: alto contraste para uso diario */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-bottom: 7rem;
+  }
+  body {
+    @apply bg-white font-cuerpo text-base text-tinta antialiased;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  /* Anillo de foco siempre visible, azul para no confundirse con el rojo de marca. */
+  :focus-visible {
+    outline: 3px solid #1D5FA8;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  input, select, textarea, button { font: inherit; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 1px; }
+  button, [role='button'], a { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #FCE8EB; color: #1F1B18; }
+}
+
+@layer utilities {
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

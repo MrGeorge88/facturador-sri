@@ -1,0 +1,14 @@
+node_modules/
+.next/
+.env*
+!.env.example
+dev/.datos/
+dev/.bin/
+datos-kohinor/
+*.log
+.npm.lock
+tests/e2e/capturas/
+dev/LISTO
+tsconfig.tsbuildinfo
+dev/claves.env
+dev/secreto-jwt.txt

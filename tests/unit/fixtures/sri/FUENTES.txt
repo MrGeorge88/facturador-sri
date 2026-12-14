@@ -1,0 +1,39 @@
+Fuentes de los fixtures de tests/unit/sri*.test.ts
+==================================================
+
+xsd/factura_V1.1.0.xsd, xsd/NotaCredito_V1.1.0.xsd, xsd/xmldsig-core-schema.xsd
+  Copia del XSD del SRI tal como se publica (con <ds:Signature> al final del
+  comprobante e import de xmldsig).
+  Origen: https://github.com/cuymo/facturacion-electronica-ec
+          packages/sdk/xsd/  (commit d6a5796d4ee4f93aa58a250b702fa04ac4cdf340, 2026-07-01)
+  Leyenda RIMPE admitida: "CONTRIBUYENTE RÉGIMEN RIMPE".
+
+xsd/oca/factura_V1.1.0.xsd, xsd/oca/NotaCredito_V1.1.0.xsd
+  Copia mantenida por la Odoo Community Association (sin ds:Signature; se usa
+  para validar el XML sin firmar).
+  Origen: https://github.com/OCA/l10n-ecuador
+          l10n_ec_account_edi/data/xsd/  (rama 19.0, commit fcafa7da449e077b887730bf71101af35f243c69)
+  Leyenda RIMPE admitida: "CONTRIBUYENTE (NEGOCIO POPULAR - )?RÉGIMEN RIMPE".
+
+  No se pudo bajar el XSD directo de sri.gob.ec (sin red al SRI desde el
+  contenedor). Ambas copias coinciden salvo la leyenda RIMPE y la firma.
+
+p12/legado-rc2-3des.p12, p12/moderno-aes.p12, p12/hoja.crt   (clave: prueba123)
+  Generados con OpenSSL 3.0.13 para estos tests: CA inventada ("AC PRUEBAS, NO
+  VALIDA", con emailAddress y organizationIdentifier en el sujeto para probar
+  X509IssuerName) y certificado hoja con la extensión de RUC estilo Security
+  Data (1.3.6.1.4.1.37746.3.11). SIN VALOR: no firman nada real.
+  - legado: `openssl pkcs12 -export -legacy` (RC2-40 certificados, 3DES clave, MAC SHA-1)
+  - moderno: `openssl pkcs12 -export` (PBES2 AES-256-CBC, MAC SHA-256)
+  Los .p12 estilo Banco Central (dos key bags) y los vencidos se fabrican en
+  cada corrida con p12.ts.
+
+proveedor-autorizado.xml, reporte-recibidos-latin1.txt
+  Armados a mano con la forma de los documentos reales del SRI (envoltorio
+  <autorizacion> con CDATA; reporte TXT tab-delimitado del portal en latin-1).
+  Proveedores, RUC y montos inventados; las claves de acceso son válidas
+  (módulo 11) salvo la fila "CLAVE ROTA", que es inválida a propósito.
+
+java/VerificarFirma.java
+  Verificador independiente con la pila XMLDSig de Java. Uso:
+  java tests/unit/fixtures/sri/java/VerificarFirma.java firmado.xml

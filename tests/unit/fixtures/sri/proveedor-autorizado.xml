@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autorizacion>
+  <estado>AUTORIZADO</estado>
+  <numeroAutorizacion>0311202601179123456700120010030000458711234567813</numeroAutorizacion>
+  <fechaAutorizacion>2026-11-03T10:15:42-05:00</fechaAutorizacion>
+  <ambiente>PRODUCCIÓN</ambiente>
+  <comprobante><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<factura id="comprobante" version="2.1.0">
+  <infoTributaria>
+    <ambiente>2</ambiente>
+    <tipoEmision>1</tipoEmision>
+    <razonSocial>DISTRIBUIDORA DE REPUESTOS ANDINA S.A.</razonSocial>
+    <nombreComercial>REPUESTOS ANDINA</nombreComercial>
+    <ruc>1791234567001</ruc>
+    <claveAcceso>0311202601179123456700120010030000458711234567813</claveAcceso>
+    <codDoc>01</codDoc>
+    <estab>001</estab>
+    <ptoEmi>003</ptoEmi>
+    <secuencial>000045871</secuencial>
+    <dirMatriz>AV. GALO PLAZA LASSO N45-120 Y LOS CEDROS</dirMatriz>
+  </infoTributaria>
+  <infoFactura>
+    <fechaEmision>03/11/2026</fechaEmision>
+    <dirEstablecimiento>AV. GALO PLAZA LASSO N45-120</dirEstablecimiento>
+    <contribuyenteEspecial>5368</contribuyenteEspecial>
+    <obligadoContabilidad>SI</obligadoContabilidad>
+    <tipoIdentificacionComprador>04</tipoIdentificacionComprador>
+    <razonSocialComprador>PEREZ LOPEZ MARIA</razonSocialComprador>
+    <identificacionComprador>1711111110001</identificacionComprador>
+    <totalSinImpuestos>182.40</totalSinImpuestos>
+    <totalDescuento>9.60</totalDescuento>
+    <totalConImpuestos>
+      <totalImpuesto>
+        <codigo>2</codigo>
+        <codigoPorcentaje>4</codigoPorcentaje>
+        <baseImponible>172.40</baseImponible>
+        <tarifa>15</tarifa>
+        <valor>25.86</valor>
+      </totalImpuesto>
+      <totalImpuesto>
+        <codigo>2</codigo>
+        <codigoPorcentaje>0</codigoPorcentaje>
+        <baseImponible>10.00</baseImponible>
+        <valor>0.00</valor>
+      </totalImpuesto>
+    </totalConImpuestos>
+    <propina>0.00</propina>
+    <importeTotal>208.26</importeTotal>
+    <moneda>DOLAR</moneda>
+    <pagos>
+      <pago><formaPago>20</formaPago><total>208.26</total><plazo>30</plazo><unidadTiempo>dias</unidadTiempo></pago>
+    </pagos>
+  </infoFactura>
+  <detalles>
+    <detalle>
+      <codigoPrincipal>11674</codigoPrincipal>
+      <codigoAuxiliar>7861234500012</codigoAuxiliar>
+      <descripcion>FILTRO ACEITE KIA PREGIO 2.7 &amp; 3.0 PROMESA</descripcion>
+      <cantidad>12.000000</cantidad>
+      <precioUnitario>8.000000</precioUnitario>
+      <descuento>9.60</descuento>
+      <precioTotalSinImpuesto>86.40</precioTotalSinImpuesto>
+      <impuestos><impuesto><codigo>2</codigo><codigoPorcentaje>4</codigoPorcentaje><tarifa>15</tarifa><baseImponible>86.40</baseImponible><valor>12.96</valor></impuesto></impuestos>
+    </detalle>
+    <detalle>
+      <codigoPrincipal>BP-4471</codigoPrincipal>
+      <descripcion>PASTILLAS FRENO DELANTERAS HYUNDAI H1</descripcion>
+      <cantidad>4.000000</cantidad>
+      <precioUnitario>21.500000</precioUnitario>
+      <descuento>0.00</descuento>
+      <precioTotalSinImpuesto>86.00</precioTotalSinImpuesto>
+      <impuestos><impuesto><codigo>2</codigo><codigoPorcentaje>4</codigoPorcentaje><tarifa>15</tarifa><baseImponible>86.00</baseImponible><valor>12.90</valor></impuesto></impuestos>
+    </detalle>
+    <detalle>
+      <codigoPrincipal>CAT-2026</codigoPrincipal>
+      <descripcion>CATÁLOGO IMPRESO DE APLICACIONES</descripcion>
+      <cantidad>1.000000</cantidad>
+      <precioUnitario>10.000000</precioUnitario>
+      <descuento>0.00</descuento>
+      <precioTotalSinImpuesto>10.00</precioTotalSinImpuesto>
+      <impuestos><impuesto><codigo>2</codigo><codigoPorcentaje>0</codigoPorcentaje><tarifa>0</tarifa><baseImponible>10.00</baseImponible><valor>0.00</valor></impuesto></impuestos>
+    </detalle>
+  </detalles>
+  <infoAdicional>
+    <campoAdicional nombre="Vendedor">MARÍA PÉREZ</campoAdicional>
+    <campoAdicional nombre="Email">facturacion@andina.example</campoAdicional>
+  </infoAdicional>
+</factura>]]></comprobante>
+  <mensajes/>
+</autorizacion>

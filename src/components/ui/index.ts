@@ -1,0 +1,22 @@
+// Kit de interfaz compartido. Documentación y ejemplos: docs/UI.md
+export { cx } from './cx';
+export { Icono, type NombreIcono } from './Icono';
+export { Logo } from './Logo';
+export { Boton, type BotonProps, type VarianteBoton, type TamanoBoton } from './Boton';
+export { Campo, EnvoltorioCampo, type CampoProps } from './Campo';
+export { CampoNumero, type CampoNumeroProps } from './CampoNumero';
+export { Selector, type SelectorProps, type OpcionSelector } from './Selector';
+export { Casilla } from './Casilla';
+export { Chips, type OpcionChip } from './Chips';
+export { Pildora, type EstadoPildora } from './Pildora';
+export { Tarjeta } from './Tarjeta';
+export { Tabla, type Columna } from './Tabla';
+export { Modal } from './Modal';
+export { Confirmacion } from './Confirmacion';
+export { ToastProvider, useToast, type ToastApi } from './Toast';
+export { Vacio } from './Vacio';
+export { Cargando } from './Cargando';
+export { EncabezadoPagina } from './EncabezadoPagina';
+export { Buscador, useNavegacionLista, type BuscadorProps } from './Buscador';
+export { Dinero } from './Dinero';
+export { SoloRol } from './SoloRol';

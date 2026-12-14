@@ -1,0 +1,44 @@
+{
+  "name": "mostrador",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --import tsx --test \"tests/unit/*.test.ts\"",
+    "test:db": "node --test \"tests/db/*.test.mjs\"",
+    "test": "npm run test:unit && npm run test:db",
+    "pila": "bash dev/arriba.sh",
+    "build:sin-red": "NEXT_FONT_GOOGLE_MOCKED_RESPONSES=\"$PWD/scripts/fuentes-sin-red.cjs\" next build",
+    "test:e2e": "bash scripts/e2e.sh",
+    "instalar:armar": "node scripts/armar-instalar.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4",
+    "fast-xml-parser": "^4.5.0",
+    "idb": "^8.0.0",
+    "next": "^14.2.33",
+    "node-forge": "^1.3.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/node-forge": "^1.3.11",
+    "@types/pg": "^8.11.10",
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@xmldom/xmldom": "^0.9.12",
+    "autoprefixer": "^10.4.20",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4",
+    "xml-crypto": "^6.4.0"
+  }
+}
