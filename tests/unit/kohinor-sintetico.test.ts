@@ -329,7 +329,7 @@ describe('clientes: identificación, correo de relleno, teléfonos', () => {
     cli('9999999999999', 'CONSUMIDOR FINAL 13'),
     cli('', 'SIN ID'),
     cli('500', 'ID CORTO'),
-    cli('CARRERA-CARRERA', 'NOMBRE COMO ID'),
+    cli('PEREZ-PEREZ', 'NOMBRE COMO ID'),
     cli('17000000019', 'ONCE DIGITOS'),
     cli('AB1234567', 'PASAPORTE UNO', 'pas@x.com', '2'),
     cli('0100999999', 'MAL CORREO', 'no-es-correo'),

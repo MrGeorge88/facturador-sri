@@ -161,5 +161,5 @@ export function esStockQuieto(p: Producto, umbralDias: number, hoy: string): boo
 export function textoWhatsApp(ofertas: { codigo: string; nombre: string; antes: number; ahora: number; stock: number; porCm: boolean }[], direccion: string | null | undefined, nombre: string | null | undefined): string {
   const f = (n: number) => `$${n.toFixed(2)}`;
   const lineas = ofertas.map((o) => `• ${o.codigo} · ${o.nombre}\n  Antes ${f(o.antes)} → AHORA ${f(o.ahora)}${o.porCm ? ' por cm' : ''} (quedan ${Number.isInteger(o.stock) ? o.stock : o.stock.toFixed(2)})`);
-  return `Ofertas ${nombre || 'Autorepuestos'}\nPrecios con IVA, hasta agotar stock\n\n${lineas.join('\n')}\n\n${direccion || ''}`.trimEnd();
+  return `Ofertas ${nombre || 'del negocio'}\nPrecios con IVA, hasta agotar stock\n\n${lineas.join('\n')}\n\n${direccion || ''}`.trimEnd();
 }
